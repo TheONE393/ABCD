@@ -1,66 +1,38 @@
 [
   {
-    "id": "bacterial-cytoskeleton",
-    "title": "Bacterial Cytoskeleton & Cell Division (Divisome)",
-    "short_summary": "Deciphering how actin-like filaments (MreB, FtsA) coordinate with cell wall synthesis machinery to drive cytokinesis.",
-    "full_description": "We study the molecular architecture, spatiotemporal assembly, and regulation of the divisome complex during bacterial cytokinesis using advanced fluorescence and super-resolution microscopy.",
-    "funding_grant": "DAE / SERB Research Grant",
-    "lead_members": "Dr. Ramanujam Srinivasan, Dr. Sandie Lai, Shanna Gu",
-    "image_url": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800",
+    "id": "ftsz-drug-screening",
+    "title": "Small-Molecule Drug Screening Targeting Bacterial FtsZ",
+    "short_summary": "Identifying and characterizing novel antimicrobial compounds that disrupt FtsZ polymerization, GTPase activity, and Z-ring assembly during bacterial cell division.",
+    "full_description": "FtsZ, the prokaryotic homologue of eukaryotic tubulin, is an essential cytoskeletal GTPase that initiates bacterial cytokinesis by polymerizing into a dynamic contractile scaffold—the Z-ring—at midcell. Because it is conserved across diverse bacteria yet structurally distinct from tubulin, FtsZ represents a compelling target for next-generation antibiotics capable of bypassing existing resistance mechanisms. Our laboratory employs cell-based phenotypic screening assays (including fission yeast heterologous expression platforms amenable to high-throughput microscopy) alongside in vivo Z-ring localization and biochemical assays to discover small-molecule inhibitors that perturb FtsZ assembly dynamics. We further investigate the structural determinants of inhibitor sensitivity and resistance—such as salt-bridge networks governing access to the inter-domain binding cleft—to guide the evaluation of effective bacterial division inhibitors with minimal eukaryotic cytotoxicity.",
+    "funding_grant": "",
+    "lead_members": "",
+    "image_url": "",
     "status": "Active",
     "tags": [
-      "Cytoskeleton",
-      "Divisome",
-      "Cell Division"
+      "FtsZ",
+      "Drug Screening",
+      "Cell Division",
+      "Z-Ring",
+      "Antimicrobials"
     ],
     "order": 1
   },
   {
-    "id": "plasmid-segregation",
-    "title": "DNA Segregation & Cytoskeletal Motors",
-    "short_summary": "Investigating ParM and actin-like spindle dynamics responsible for plasmid and chromosome partitioning.",
-    "full_description": "Bacterial plasmids utilize actin-like filaments to push replicated DNA molecules to opposite cell poles. We dissect the biophysics of filament elongation, dynamic instability, and force generation.",
-    "funding_grant": "Wellcome Trust / DBT India Alliance",
-    "lead_members": "Madhushruti Borah, Hugo Rietdijk",
-    "image_url": "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=800",
+    "id": "pseudomonas-mincde-swarming",
+    "title": "Swarming Motility & Spatial Regulation in Pseudomonas MinCDE Mutants",
+    "short_summary": "Investigating how perturbation of the MinCDE cell-division site selection system alters surface swarming behavior, cell morphology, and collective motility in Pseudomonas.",
+    "full_description": "Swarming motility in Pseudomonas is a coordinated, multicellular surface translocation process integrating flagellar propulsion, cell-shape mechanics, biosurfactant secretion, and population-level spatial organization. In rod-shaped bacteria, the MinCDE system spatially restricts Z-ring assembly to midcell through pole-to-pole oscillation of MinC and MinD regulated by MinE, preventing aberrant polar divisions and minicell formation. Perturbing MinCDE homeostasis alters cell length, division symmetry, and polar organization, raising key questions about how intracellular division-site regulators influence collective surface motility and colony patterning. Combining bacterial genetics, quantitative swarming plate assays, and live-cell phase-contrast and fluorescence microscopy, we examine how MinCDE mutants affect cell-length distributions, flagellar activity, tendril branching dynamics, and coordinated colony expansion during swarming in Pseudomonas.",
+    "funding_grant": "",
+    "lead_members": "",
+    "image_url": "",
     "status": "Active",
     "tags": [
-      "DNA Partitioning",
-      "ParM",
-      "Spindle Dynamics"
+      "Pseudomonas",
+      "MinCDE",
+      "Swarming Motility",
+      "Cell Division",
+      "Spatial Regulation"
     ],
     "order": 2
-  },
-  {
-    "id": "cell-shape-morphogenesis",
-    "title": "Bacterial Morphogenesis & Cell Shape Control",
-    "short_summary": "Understanding how bacteria maintain rod, crescent, and helical geometries through peptidoglycan patterning.",
-    "full_description": "Cell shape determination is a tightly regulated morphogenetic process. We study how cytoskeletal polymers guide cell wall synthases across different growth phases.",
-    "funding_grant": "DBT Research Project",
-    "lead_members": "Shanna Gu, Alex Wall",
-    "image_url": "https://images.unsplash.com/photo-1582725406089-98e3b5e4070a?auto=format&fit=crop&q=80&w=800",
-    "status": "Active",
-    "tags": [
-      "Cell Shape",
-      "Morphogenesis",
-      "Peptidoglycan"
-    ],
-    "order": 3
-  },
-  {
-    "id": "super-resolution-imaging",
-    "title": "Advanced Live-Cell & Super-Resolution Imaging",
-    "short_summary": "Developing quantitative single-molecule tracking and TIRF/STED imaging platforms for bacterial biophysics.",
-    "full_description": "Prokaryotic structures operate below the diffraction limit of light. We employ TIRF, PALM/STORM, and structured illumination microscopy to capture macromolecular dynamics in real time.",
-    "funding_grant": "NISER Central Imaging Facility Grant",
-    "lead_members": "Patrick Nellen, Dr. Ramanujam Srinivasan",
-    "image_url": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=800",
-    "status": "Active",
-    "tags": [
-      "Super-Resolution",
-      "Live-Cell",
-      "TIRF"
-    ],
-    "order": 4
   }
 ]

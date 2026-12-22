@@ -1,181 +1,425 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import PageHeader from '../../components/PageHeader.astro';
 import { url } from '../../lib/paths.js';
 import { fetchResearch } from '../../lib/fetchSheetData.js';
 
-const researchProjects = await fetchResearch();
+const researchTopics = await fetchResearch();
+
+const SCIENTIFIC_TERM_RE =
+  /(\b(?:Pseudomonas aeruginosa|P\. aeruginosa|Pseudomonas|Escherichia coli|E\. coli|Staphylococcus aureus|S\. aureus|Bacillus|Asgard archaea)\b)/g;
+
+function splitScientificText(text: string): Array<{ text: string; italic: boolean }> {
+  return String(text || '')
+    .split(SCIENTIFIC_TERM_RE)
+    .map((part, idx) => ({ text: part, italic: idx % 2 === 1 }))
+    .filter((part) => part.text.length > 0);
+}
+
+function getSchematicKind(project: any): 'ftsz' | 'swarming' | 'general' {
+  const haystack = `${project.id || ''} ${project.title || ''} ${(project.tags || []).join(' ')}`.toLowerCase();
+  if (haystack.includes('ftsz') || haystack.includes('z-ring') || haystack.includes('drug screen')) {
+    return 'ftsz';
+  }
+  if (haystack.includes('swarm') || haystack.includes('mincde') || haystack.includes('pseudomonas')) {
+    return 'swarming';
+  }
+  return 'general';
+}
+
+function getSchematicCaption(kind: 'ftsz' | 'swarming' | 'general'): { label: string; sublabel: string } {
+  if (kind === 'ftsz') {
+    return { label: 'Z-Ring & Inhibitor Target', sublabel: 'FtsZ polymerization dynamics' };
+  }
+  if (kind === 'swarming') {
+    return { label: 'Collective Surface Motility', sublabel: 'MinCDE oscillation & swarming' };
+  }
+  return { label: 'Cytoskeletal Dynamics', sublabel: 'Active research program' };
+}
 ---
 
 <Layout
-  title="Our Research | The ABCD Lab"
-  description="Explore our research thrusts: bacterial cell division, cytoskeletal dynamics, cell shape regulation, and quantitative imaging at NISER Bhubaneswar."
+  title="Research | The ABCD Lab"
+  description="Explore active research topics at The ABCD Lab, NISER Bhubaneswar: small-molecule drug screening against bacterial FtsZ and swarming motility in Pseudomonas MinCDE mutants."
 >
-  <!-- Breadcrumb Page Header -->
-  <PageHeader
-    title="Our Research"
-    subtitle="We apply synthetic biology to understand cellular function and harness the metabolic power of cells for biomanufacturing and circular sustainability."
-    badge="Scientific Thrusts & Programs"
-  />
+  <!-- 1. CLEAN CENTERED PAGE HEADER (Consistent with Team, Publications & Contact) -->
+  <div class="pt-10 pb-6 sm:pt-14 sm:pb-8 text-center bg-white dark:bg-black">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
+      <h1 class="font-urbanist text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#001f40] dark:text-white">
+        Research
+      </h1>
+    </div>
+  </div>
 
-  <section class="py-16 sm:py-24 bg-synbio-tint/20 dark:bg-transparent">
+  <!-- 2. DYNAMIC RESEARCH TOPICS (Synced directly with Google Sheets) -->
+  <section class="py-8 sm:py-14 bg-white dark:bg-black">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <!-- Project Filter Pills -->
-      <div class="flex flex-wrap items-center gap-2 mb-12">
-        <span class="text-xs font-bold uppercase tracking-wider text-gray-500 mr-2 dark:text-gray-400">Filter Thrusts:</span>
-        <button class="research-filter-btn active rounded-full bg-synbio-navy px-4 py-1.5 text-xs font-bold text-white dark:bg-synbio-orange" data-filter="all">
-          All Thrusts ({researchProjects.length})
-        </button>
-        <button class="research-filter-btn rounded-full bg-white px-4 py-1.5 text-xs font-bold text-gray-700 shadow-sm hover:border-synbio-orange dark:bg-synbio-darkSurface dark:text-gray-300" data-filter="Tools">
-          Tools & Methods
-        </button>
-        <button class="research-filter-btn rounded-full bg-white px-4 py-1.5 text-xs font-bold text-gray-700 shadow-sm hover:border-synbio-orange dark:bg-synbio-darkSurface dark:text-gray-300" data-filter="Sustainability">
-          Circular Bioeconomy
-        </button>
-        <button class="research-filter-btn rounded-full bg-white px-4 py-1.5 text-xs font-bold text-gray-700 shadow-sm hover:border-synbio-orange dark:bg-synbio-darkSurface dark:text-gray-300" data-filter="Robotics">
-          Combinatorial Optimization
-        </button>
-        <button class="research-filter-btn rounded-full bg-white px-4 py-1.5 text-xs font-bold text-gray-700 shadow-sm hover:border-synbio-orange dark:bg-synbio-darkSurface dark:text-gray-300" data-filter="Biomaterials">
-          Mycelium Biomaterials
-        </button>
+      <!-- Subtle Section Meta Row -->
+      <div class="flex items-center justify-between gap-4 border-b border-[#001f40]/15 dark:border-white/15 pb-3.5 mb-10">
+        <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#001f40] dark:text-white">
+          Research Topics
+        </span>
+        <span class="topic-count-label font-mono text-xs font-bold uppercase tracking-[0.18em]">
+          {String(researchTopics.length).padStart(2, '0')} Active
+        </span>
       </div>
 
-      <!-- Research Cards Stack -->
-      <div class="space-y-12" id="research-cards-container">
-        {
-          researchProjects.map((project, index) => (
-            <article
-              class="research-card synbio-card overflow-hidden p-8 sm:p-12 transition-all duration-300"
-              data-tags={project.tags.join(' ')}
-            >
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left Details -->
-                <div class="lg:col-span-8 space-y-5">
-                  <div class="flex flex-wrap items-center gap-3">
-                    <span class="rounded-full bg-synbio-orange/15 px-3.5 py-1 text-xs font-extrabold text-synbio-orange uppercase tracking-wider">
-                      Thrust 0{index + 1} &bull; {project.status}
-                    </span>
-                    {project.funding_grant && (
-                      <span class="rounded-full bg-synbio-navy/10 px-3 py-1 text-xs font-bold text-synbio-navy dark:bg-white/10 dark:text-gray-300">
-                        {project.funding_grant}
-                      </span>
+      {researchTopics.length > 0 ? (
+        <div class="space-y-8 sm:space-y-10" id="research-topics-container">
+          {researchTopics.map((project: any, index: number) => {
+            const topicNumber = String(index + 1).padStart(2, '0');
+            const schematicKind = getSchematicKind(project);
+            const schematicCaption = getSchematicCaption(schematicKind);
+            const hasImage = Boolean(project.image_url && project.image_url.trim().length > 0);
+            const hasGrant = Boolean(project.funding_grant && project.funding_grant.trim().length > 0);
+            const hasMembers = Boolean(project.lead_members && project.lead_members.trim().length > 0);
+            const isReversed = index % 2 === 1;
+
+            return (
+              <article
+                id={project.id || `topic-${topicNumber}`}
+                class="research-topic-panel card-flip-3d overflow-hidden rounded-[28px] sm:rounded-[32px] border border-[#001f40]/10 bg-[#c8dff5] p-6 sm:p-10 lg:p-12 transition-all duration-300 shadow-sm hover:shadow-lg dark:border-white/15 dark:bg-[#111111]"
+              >
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                  <!-- Visual / Schematic Column -->
+                  <div class={`lg:col-span-5 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                    {hasImage ? (
+                      <div class="relative overflow-hidden rounded-2xl border border-[#001f40]/15 bg-[#001f40] shadow-md dark:border-white/15">
+                        <img
+                          src={url(project.image_url)}
+                          alt={project.title}
+                          class="h-64 sm:h-72 lg:h-80 w-full object-cover transition-transform duration-500 hover:scale-105"
+                          loading={index === 0 ? 'eager' : 'lazy'}
+                          referrerpolicy="no-referrer"
+                        />
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#001f40]/90 via-[#001f40]/45 to-transparent p-4">
+                          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                            Topic {topicNumber}
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div class="topic-schematic relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#001f40]/15 bg-[#001f40] p-6 sm:p-8 text-white shadow-md min-h-[260px] sm:min-h-[300px] dark:border-white/12 dark:bg-[#080808]">
+                        <!-- Subtle background grid -->
+                        <div class="pointer-events-none absolute inset-0 opacity-10">
+                          <svg class="h-full w-full" width="100%" height="100%" aria-hidden="true">
+                            <defs>
+                              <pattern id={`topic-grid-${topicNumber}`} width="28" height="28" patternUnits="userSpaceOnUse">
+                                <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" stroke-width="0.7" />
+                              </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill={`url(#topic-grid-${topicNumber})`} />
+                          </svg>
+                        </div>
+
+                        <!-- Top schematic index -->
+                        <div class="relative z-10 flex items-center justify-between">
+                          <span class="font-mono text-xs font-bold tracking-widest text-white uppercase">
+                            Topic {topicNumber}
+                          </span>
+                          <span class="schematic-dot h-2 w-2 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.85)]" aria-hidden="true" />
+                        </div>
+
+                        <!-- Minimal scientific vector graphic -->
+                        <div class="relative z-10 my-6 flex items-center justify-center">
+                          {schematicKind === 'ftsz' && (
+                            <svg
+                              viewBox="0 0 280 150"
+                              class="w-full max-w-[260px] h-auto"
+                              fill="none"
+                              aria-hidden="true"
+                            >
+                              <!-- Dividing rod-shaped cell outline -->
+                              <rect x="28" y="34" width="224" height="82" rx="41" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" />
+                              <!-- Slight midcell constriction cues -->
+                              <path d="M126 34 C135 43, 145 43, 154 34" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" />
+                              <path d="M126 116 C135 107, 145 107, 154 116" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" />
+                              <!-- FtsZ Z-ring protofilament bands -->
+                              <ellipse cx="140" cy="75" rx="14" ry="37" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 6" />
+                              <ellipse cx="140" cy="75" rx="8" ry="32" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6" />
+                              <!-- FtsZ monomer beads -->
+                              <circle cx="140" cy="39" r="3.5" fill="#ffffff" />
+                              <circle cx="151" cy="54" r="3.5" fill="#e5e7eb" />
+                              <circle cx="153" cy="75" r="3.5" fill="#ffffff" />
+                              <circle cx="149" cy="96" r="3.5" fill="#e5e7eb" />
+                              <circle cx="140" cy="111" r="3.5" fill="#ffffff" />
+                              <circle cx="129" cy="94" r="3.5" fill="#d1d5db" />
+                              <circle cx="127" cy="72" r="3.5" fill="#ffffff" />
+                              <circle cx="131" cy="53" r="3.5" fill="#d1d5db" />
+                              <!-- Small-molecule inhibitor hex ligand docking cue -->
+                              <polygon points="196,61 206,55 216,61 216,73 206,79 196,73" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.8" fill="#ffffff" fill-opacity="0.18" />
+                              <polygon points="216,73 226,67 236,73 236,85 226,91 216,85" stroke="#ffffff" stroke-width="1.5" fill="#ffffff" fill-opacity="0.12" />
+                              <line x1="160" y1="73" x2="192" y2="69" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="4 4" />
+                              <!-- Subtle nucleoid silhouettes -->
+                              <ellipse cx="82" cy="75" rx="28" ry="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" />
+                              <ellipse cx="198" cy="75" rx="24" ry="16" fill="#ffffff" fill-opacity="0.05" />
+                            </svg>
+                          )}
+
+                          {schematicKind === 'swarming' && (
+                            <svg
+                              viewBox="0 0 280 150"
+                              class="w-full max-w-[260px] h-auto"
+                              fill="none"
+                              aria-hidden="true"
+                            >
+                              <!-- Radial swarming colony dendrites -->
+                              <circle cx="140" cy="75" r="56" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1" stroke-dasharray="3 5" />
+                              <circle cx="140" cy="75" r="14" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.6" />
+                              <path d="M140 61 C142 42, 134 28, 140 16" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+                              <path d="M140 42 C148 34, 155 28, 162 24" stroke="#e5e7eb" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
+                              <path d="M151 66 C168 56, 184 48, 204 40" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+                              <path d="M174 53 C180 60, 190 64, 202 65" stroke="#e5e7eb" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.75" />
+                              <path d="M153 81 C172 88, 188 94, 208 106" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                              <path d="M140 89 C137 108, 145 120, 139 136" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+                              <path d="M139 108 C129 116, 122 122, 114 127" stroke="#e5e7eb" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.75" />
+                              <path d="M128 83 C112 94, 94 100, 74 110" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                              <path d="M127 68 C108 58, 90 52, 70 42" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+                              <path d="M104 56 C99 46, 94 38, 86 30" stroke="#e5e7eb" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
+                              <!-- MinCDE pole-to-pole oscillation wave at bottom -->
+                              <path d="M22 136 C48 122, 68 148, 92 134" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+                              <path d="M188 134 C212 120, 232 146, 258 132" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+                              <!-- Elongated / asymmetric mutant cell cues -->
+                              <rect x="200" y="16" width="38" height="12" rx="6" transform="rotate(14 200 16)" stroke="#e5e7eb" stroke-opacity="0.65" stroke-width="1.4" />
+                              <circle cx="242" cy="30" r="4.5" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.3" />
+                              <rect x="34" y="16" width="28" height="11" rx="5.5" transform="rotate(-12 34 16)" stroke="#e5e7eb" stroke-opacity="0.55" stroke-width="1.4" />
+                              <circle cx="140" cy="75" r="5" fill="#ffffff" fill-opacity="0.85" />
+                            </svg>
+                          )}
+
+                          {schematicKind === 'general' && (
+                            <svg
+                              viewBox="0 0 280 150"
+                              class="w-full max-w-[260px] h-auto"
+                              fill="none"
+                              aria-hidden="true"
+                            >
+                              <path d="M20 78 C65 24, 115 130, 160 72 C195 28, 228 96, 260 66" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+                              <path d="M20 96 C70 46, 118 142, 168 86 C202 48, 232 108, 260 82" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.8" stroke-linecap="round" />
+                              <circle cx="88" cy="74" r="5" fill="#ffffff" />
+                              <circle cx="160" cy="72" r="6" fill="#ffffff" fill-opacity="0.9" />
+                              <circle cx="222" cy="79" r="4.5" fill="#e5e7eb" />
+                            </svg>
+                          )}
+                        </div>
+
+                        <!-- Bottom schematic caption -->
+                        <div class="relative z-10 border-t border-white/15 pt-3.5">
+                          <p class="font-urbanist text-sm font-bold text-white leading-snug">
+                            {schematicCaption.label}
+                          </p>
+                          <p class="text-xs text-blue-200/80 dark:text-neutral-400 mt-0.5">
+                            {schematicCaption.sublabel}
+                          </p>
+                        </div>
+                      </div>
                     )}
                   </div>
 
-                  <h2 class="font-urbanist text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-950 dark:text-white">
-                    {project.title}
-                  </h2>
-
-                  <p class="text-base sm:text-lg font-medium leading-relaxed text-gray-700 dark:text-gray-200">
-                    {project.short_summary}
-                  </p>
-
-                  <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                    {project.full_description}
-                  </p>
-
-                  <!-- Key Info Blocks -->
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-gray-100 dark:border-white/10 text-xs">
-                    <div>
-                      <span class="font-bold uppercase tracking-wider text-synbio-orange block mb-1">
-                        Key Investigators
-                      </span>
-                      <span class="font-medium text-gray-800 dark:text-gray-300">
-                        {project.lead_members}
-                      </span>
-                    </div>
-
-                    <div>
-                      <span class="font-bold uppercase tracking-wider text-synbio-orange block mb-1">
-                        Focus Areas & Keywords
-                      </span>
-                      <div class="flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
-                          <span class="rounded bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-700 dark:bg-white/10 dark:text-gray-300">
-                            {tag}
-                          </span>
-                        ))}
+                  <!-- Content Column -->
+                  <div class={`lg:col-span-7 space-y-5 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <!-- Topic Index & Status Editorial Header (No rounded pills) -->
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#001f40]/15 pb-3 dark:border-white/15">
+                      <div class="inline-flex items-baseline gap-2">
+                        <span class="topic-numeral font-mono text-xl sm:text-2xl font-black leading-none tracking-tight">
+                          {topicNumber}
+                        </span>
+                        <span class="topic-eyebrow font-mono text-[10px] font-bold uppercase tracking-[0.22em]">
+                          Topic
+                        </span>
                       </div>
+                      {project.status && (
+                        <>
+                          <span class="topic-meta-sep font-mono text-xs" aria-hidden="true">/</span>
+                          <span class="topic-status-label inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
+                            <span class="topic-status-square h-1.5 w-1.5 rotate-45 bg-current" aria-hidden="true" />
+                            {project.status}
+                          </span>
+                        </>
+                      )}
+                      {hasGrant && (
+                        <>
+                          <span class="topic-meta-sep font-mono text-xs" aria-hidden="true">/</span>
+                          <span class="topic-grant-label font-mono text-[11px] font-semibold tracking-wide">
+                            Grant: {project.funding_grant}
+                          </span>
+                        </>
+                      )}
+                    </div>
+
+                    <!-- Topic Title -->
+                    <h2 class="font-urbanist text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold leading-tight tracking-tight text-[#001f40] dark:text-white">
+                      {splitScientificText(project.title).map((part) =>
+                        part.italic ? <em>{part.text}</em> : part.text
+                      )}
+                    </h2>
+
+                    <!-- Summary Lead -->
+                    {project.short_summary && (
+                      <p class="text-base sm:text-lg font-semibold leading-relaxed text-[#001f40]/90 dark:text-neutral-100">
+                        {splitScientificText(project.short_summary).map((part) =>
+                          part.italic ? <em>{part.text}</em> : part.text
+                        )}
+                      </p>
+                    )}
+
+                    <!-- Detailed Scientific Description -->
+                    {project.full_description && (
+                      <p class="text-sm sm:text-[15px] leading-relaxed text-[#001f40]/80 dark:text-gray-200">
+                        {splitScientificText(project.full_description).map((part) =>
+                          part.italic ? <em>{part.text}</em> : part.text
+                        )}
+                      </p>
+                    )}
+
+                    <!-- Conditional Key Investigators Footer -->
+                    {hasMembers && (
+                      <div class="pt-5 border-t border-[#001f40]/12 dark:border-white/15">
+                        <div class="topic-meta-heading font-mono text-[10px] font-bold uppercase tracking-[0.22em] mb-1.5">
+                          Key Investigators
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-[#001f40] dark:text-white">
+                          {project.lead_members}
+                        </div>
+                      </div>
+                    )}
+
+                    <!-- Bottom Action Button -->
+                    <div class="pt-2">
+                      <a
+                        href={url('/contact')}
+                        class="theme-btn inline-flex items-center gap-2 text-xs sm:text-sm group/link"
+                      >
+                        <span>Collaborate on this topic</span>
+                        <svg
+                          class="h-4 w-4 transform transition-transform duration-300 group-hover/link:translate-x-1"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </a>
                     </div>
                   </div>
                 </div>
-
-                <!-- Right Visual / Diagram Placeholder Card -->
-                <div class="lg:col-span-4 flex flex-col items-center justify-center">
-                  <div class="relative w-full rounded-2xl overflow-hidden border border-gray-200 shadow-md dark:border-white/10">
-                    <img
-                      src={project.image_url}
-                      alt={project.title}
-                      class="h-64 w-full object-cover transition-transform duration-500 hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white text-xs">
-                      <span class="font-bold font-urbanist">{project.title}</span>
-                    </div>
-                  </div>
-
-                  <a
-                    href={url('/contact')}
-                    class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-synbio-orange hover:text-synbio-navy dark:hover:text-white transition-colors"
-                  >
-                    <span>Collaborate on this project</span>
-                    <span>→</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="rounded-[28px] border border-gray-200/80 bg-[#c8dff5]/40 p-12 text-center dark:border-white/15 dark:bg-[#111111]">
+          <p class="font-urbanist text-lg font-bold text-[#001f40] dark:text-white">
+            Research topics will appear here once added to the lab sheet.
+          </p>
+        </div>
+      )}
     </div>
   </section>
 
-  <!-- Collaboration CTA -->
-  <section class="border-t border-gray-200 bg-white py-16 dark:border-white/10 dark:bg-[#070c18]">
-    <div class="mx-auto max-w-5xl px-4 text-center space-y-5">
-      <h3 class="font-urbanist text-2xl sm:text-3xl font-bold text-synbio-navy dark:text-white">
-        Interested in scientific collaboration or joint grant proposals?
-      </h3>
-      <p class="text-sm text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-        We actively collaborate with international academic laboratories, Fraunhofer institutes, and biotechnology companies.
-      </p>
-      <div>
-        <a href={url('/contact')} class="theme-btn text-sm">
-          Get in Touch with Dr. Ramanujam Srinivasan (Srini)
-        </a>
+  <!-- 3. COLLABORATION CTA (Matching Contact page Navy Card Aesthetic) -->
+  <section class="py-10 sm:py-16 bg-white dark:bg-black">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="card-flip-3d rounded-[28px] sm:rounded-[32px] border border-white/10 bg-[#001f40] dark:bg-[#111111] dark:border-white/14 p-8 sm:p-12 lg:p-14 text-center text-white shadow-xl space-y-5">
+        <h2 class="font-urbanist text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+          Interested in collaborating with The ABCD Lab?
+        </h2>
+        <p class="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-blue-100/90 dark:text-neutral-300">
+          We welcome inquiries from researchers, students, and academic collaborators interested in bacterial cytoskeleton, cell division inhibitors, and collective motility at NISER Bhubaneswar.
+        </p>
+        <div class="pt-2">
+          <a
+            href={url('/contact')}
+            class="theme-btn theme-btn-white inline-flex items-center gap-2 text-sm"
+          >
+            <span>Get in Touch</span>
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 </Layout>
 
-<script>
-  function setupResearchFilter() {
-    const filterBtns = document.querySelectorAll('.research-filter-btn');
-    const cards = document.querySelectorAll('.research-card');
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => {
-          b.classList.remove('active', 'bg-synbio-navy', 'text-white', 'dark:bg-synbio-orange');
-          b.classList.add('bg-white', 'text-gray-700', 'dark:bg-synbio-darkSurface', 'dark:text-gray-300');
-        });
-        btn.classList.add('active', 'bg-synbio-navy', 'text-white', 'dark:bg-synbio-orange');
-        btn.classList.remove('bg-white', 'text-gray-700', 'dark:bg-synbio-darkSurface', 'dark:text-gray-300');
-
-        const filter = btn.getAttribute('data-filter') || 'all';
-
-        cards.forEach((card) => {
-          const tags = card.getAttribute('data-tags') || '';
-          if (filter === 'all' || tags.toLowerCase().includes(filter.toLowerCase())) {
-            (card as HTMLElement).style.display = 'block';
-          } else {
-            (card as HTMLElement).style.display = 'none';
-          }
-        });
-      });
-    });
+<style>
+  /* Consistent Theme Palette: Deep Navy (#001f40), Light Blue (#c8dff5), White (#ffffff) in dark mode */
+  .topic-count-label {
+    color: rgba(0, 31, 64, 0.72);
   }
 
-  setupResearchFilter();
-  document.addEventListener('astro:after-swap', setupResearchFilter);
-</script>
+  :global(.dark) .topic-count-label {
+    color: #ffffff !important;
+  }
+
+  .topic-numeral {
+    color: #001f40;
+  }
+
+  :global(.dark) .topic-numeral {
+    color: #ffffff !important;
+  }
+
+  .topic-eyebrow,
+  .topic-meta-heading {
+    color: rgba(0, 31, 64, 0.65);
+  }
+
+  :global(.dark) .topic-eyebrow,
+  :global(.dark) .topic-meta-heading {
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+
+  .topic-meta-sep {
+    color: rgba(0, 31, 64, 0.28);
+  }
+
+  :global(.dark) .topic-meta-sep {
+    color: rgba(255, 255, 255, 0.35) !important;
+  }
+
+  .topic-status-label {
+    color: #001f40;
+  }
+
+  :global(.dark) .topic-status-label {
+    color: #ffffff !important;
+  }
+
+  .topic-grant-label {
+    color: rgba(0, 31, 64, 0.85);
+  }
+
+  :global(.dark) .topic-grant-label {
+    color: #e5e7eb !important;
+  }
+
+  /* Keep schematic dark card dot white even with global dark .bg-white override */
+  :global(.dark) .schematic-dot {
+    background-color: #ffffff !important;
+  }
+
+  /* Keep schematic dark card consistent in both themes */
+  :global(.dark) .topic-schematic p {
+    color: #ffffff;
+  }
+
+  :global(.dark) .topic-schematic p:last-child {
+    color: rgba(255, 255, 255, 0.72) !important;
+  }
+</style>

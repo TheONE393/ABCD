@@ -3,16 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import { url } from '../lib/paths.js';
 import {
   fetchHomepage,
-  fetchTeam,
   getLocalHomepageTeamPhoto,
-  getLocalPiPhoto,
 } from '../lib/fetchSheetData.js';
 
 const homepage = await fetchHomepage();
-const allMembers = await fetchTeam();
-const pi = allMembers.find((m: any) => m.category === 'pi') || allMembers[0];
 const localTeamPhoto = getLocalHomepageTeamPhoto();
-const localPiPhoto = getLocalPiPhoto();
 ---
 
 <Layout title="The ABCD Lab">
@@ -32,7 +27,7 @@ const localPiPhoto = getLocalPiPhoto();
       class="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden"
     >
       <div
-        class="h-[360px] w-[520px] rounded-full bg-gradient-to-tr from-sky-400/20 to-[#001f40]/15 opacity-75 blur-3xl sm:h-[460px] sm:w-[750px] dark:from-sky-500/15 dark:to-white/5"
+        class="h-[360px] w-[520px] rounded-full bg-gradient-to-tr from-sky-400/20 to-[#001f40]/15 opacity-75 blur-3xl sm:h-[460px] sm:w-[750px] dark:from-white/10 dark:to-white/5"
       >
       </div>
     </div>
@@ -103,7 +98,7 @@ const localPiPhoto = getLocalPiPhoto();
       <div class="flex flex-col items-center">
         <!-- Single Hero Image in a sleek rounded showcase frame -->
         <div
-          class="card-flip-3d relative flex w-full max-w-4xl items-center justify-center overflow-hidden rounded-3xl border border-gray-200/80 bg-white p-4 shadow-xl sm:p-8 dark:border-white/10 dark:bg-[#0c1626]"
+          class="card-flip-3d relative flex w-full max-w-4xl items-center justify-center overflow-hidden rounded-3xl border border-gray-200/80 bg-white p-4 shadow-xl sm:p-8 dark:border-white/14 dark:bg-[#111111]"
         >
           <img
             src={homepage.hero_image ? url(homepage.hero_image) : url('/images/hero-img.png')}
@@ -122,11 +117,11 @@ const localPiPhoto = getLocalPiPhoto();
   >
     <!-- Ambient Background Glows -->
     <div
-      class="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-blue-400/10 blur-3xl dark:bg-sky-500/10"
+      class="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-blue-400/10 blur-3xl dark:bg-white/5"
     >
     </div>
     <div
-      class="pointer-events-none absolute -right-40 -bottom-40 h-[500px] w-[500px] rounded-full bg-indigo-400/10 blur-3xl dark:bg-blue-600/10"
+      class="pointer-events-none absolute -right-40 -bottom-40 h-[500px] w-[500px] rounded-full bg-indigo-400/10 blur-3xl dark:bg-white/5"
     >
     </div>
 
@@ -144,7 +139,7 @@ const localPiPhoto = getLocalPiPhoto();
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
         <!-- Left Column: Story, Vision & PI Statement (lg:col-span-5) -->
         <div
-          class="flex flex-col justify-between space-y-8 rounded-[32px] border border-gray-200/80 bg-white p-8 shadow-sm sm:p-10 lg:col-span-5 dark:border-white/10 dark:bg-[#001f40] dark:shadow-2xl"
+          class="flex flex-col justify-between space-y-8 rounded-[32px] border border-gray-200/80 bg-white p-8 shadow-sm sm:p-10 lg:col-span-5 dark:border-white/14 dark:bg-[#111111] dark:shadow-2xl"
         >
           <div class="space-y-6">
             <div class="space-y-3">
@@ -174,7 +169,7 @@ const localPiPhoto = getLocalPiPhoto();
 
             <!-- PI Quote Callout -->
             <div
-              class="rounded-2xl border-l-4 border-sky-500 bg-gray-50 p-4 text-sm text-gray-800 italic sm:p-5 dark:bg-white/5 dark:text-gray-200"
+              class="rounded-2xl border-l-4 border-sky-500 dark:border-white bg-gray-50 p-4 text-sm text-gray-800 italic sm:p-5 dark:bg-white/5 dark:text-gray-200"
             >
               <p class="mb-2">
                 "Understanding cellular architecture is about uncovering the universal biophysical
@@ -182,7 +177,7 @@ const localPiPhoto = getLocalPiPhoto();
                 matter."
               </p>
               <div
-                class="font-urbanist text-xs font-bold text-[#001f40] not-italic dark:text-sky-300"
+                class="font-urbanist text-xs font-bold text-[#001f40] not-italic dark:text-white"
               >
                 — Dr. Ramanujam Srinivasan <span
                   class="font-normal text-gray-500 dark:text-gray-400"
@@ -229,7 +224,7 @@ const localPiPhoto = getLocalPiPhoto();
         <div class="flex flex-col gap-3.5 sm:gap-4 lg:col-span-7" id="research-topics-grid">
           <!-- Research 1 -->
           <div
-            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/10 dark:bg-[#0c1626]"
+            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/14 dark:bg-[#111111]"
             role="button"
             tabindex="0"
             aria-expanded="false"
@@ -239,25 +234,25 @@ const localPiPhoto = getLocalPiPhoto();
             <div class="flex items-start justify-between gap-3 sm:gap-4">
               <div class="flex min-w-0 items-start gap-3 sm:gap-4">
                 <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-sky-300"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-white"
                 >
                   <i class="fa-solid fa-dna"></i>
                 </div>
                 <div class="min-w-0">
                   <span
-                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-sky-400"
+                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-white/80"
                   >
                     Research 1
                   </span>
                   <h4
-                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-sky-400"
+                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-gray-200"
                   >
                     Role of Flagellar proteins in Swarming of <em>P. aeruginosa</em> mutants
                   </h4>
                 </div>
               </div>
               <div
-                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-sky-400 dark:group-hover:text-[#001f40]"
+                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-white dark:group-hover:text-black"
                 title="Click to expand/collapse"
               >
                 <svg
@@ -291,7 +286,7 @@ const localPiPhoto = getLocalPiPhoto();
                   <div
                     class="flex items-center justify-between pt-1 text-[11px] font-bold text-gray-400 dark:text-gray-400"
                   >
-                    <span class="font-mono text-sky-600 dark:text-sky-400"
+                    <span class="font-mono text-sky-600 dark:text-white"
                       >Pseudomonas aeruginosa</span
                     >
                     <a
@@ -309,7 +304,7 @@ const localPiPhoto = getLocalPiPhoto();
 
           <!-- Research 2 -->
           <div
-            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/10 dark:bg-[#0c1626]"
+            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/14 dark:bg-[#111111]"
             role="button"
             tabindex="0"
             aria-expanded="false"
@@ -319,25 +314,25 @@ const localPiPhoto = getLocalPiPhoto();
             <div class="flex items-start justify-between gap-3 sm:gap-4">
               <div class="flex min-w-0 items-start gap-3 sm:gap-4">
                 <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-sky-300"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-white"
                 >
                   <i class="fa-solid fa-cubes-stacked"></i>
                 </div>
                 <div class="min-w-0">
                   <span
-                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-sky-400"
+                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-white/80"
                   >
                     Research 2
                   </span>
                   <h4
-                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-sky-400"
+                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-gray-200"
                   >
                     To see the effect of Drugs on cell division of <em>E. coli</em>.
                   </h4>
                 </div>
               </div>
               <div
-                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-sky-400 dark:group-hover:text-[#001f40]"
+                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-white dark:group-hover:text-black"
                 title="Click to expand/collapse"
               >
                 <svg
@@ -368,7 +363,7 @@ const localPiPhoto = getLocalPiPhoto();
                   <div
                     class="flex items-center justify-between pt-1 text-[11px] font-bold text-gray-400 dark:text-gray-400"
                   >
-                    <span class="font-mono text-sky-600 dark:text-sky-400">Drug Screening</span>
+                    <span class="font-mono text-sky-600 dark:text-white">Drug Screening</span>
                     <a
                       href={url('/research/ecoli')}
                       class="inline-flex items-center gap-1 text-[#001f40] hover:underline dark:text-white"
@@ -384,7 +379,7 @@ const localPiPhoto = getLocalPiPhoto();
 
           <!-- Research 3 -->
           <div
-            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/10 dark:bg-[#0c1626]"
+            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/14 dark:bg-[#111111]"
             role="button"
             tabindex="0"
             aria-expanded="false"
@@ -394,25 +389,25 @@ const localPiPhoto = getLocalPiPhoto();
             <div class="flex items-start justify-between gap-3 sm:gap-4">
               <div class="flex min-w-0 items-start gap-3 sm:gap-4">
                 <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-sky-300"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-white"
                 >
                   <i class="fa-solid fa-microscope"></i>
                 </div>
                 <div class="min-w-0">
                   <span
-                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-sky-400"
+                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-white/80"
                   >
                     Research 3
                   </span>
                   <h4
-                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-sky-400"
+                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-gray-200"
                   >
                     Cryo-Electron Tomography
                   </h4>
                 </div>
               </div>
               <div
-                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-sky-400 dark:group-hover:text-[#001f40]"
+                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-white dark:group-hover:text-black"
                 title="Click to expand/collapse"
               >
                 <svg
@@ -447,7 +442,7 @@ const localPiPhoto = getLocalPiPhoto();
                   <div
                     class="flex items-center justify-between pt-1 text-[11px] font-bold text-gray-400 dark:text-gray-400"
                   >
-                    <span class="font-mono text-sky-600 dark:text-sky-400"
+                    <span class="font-mono text-sky-600 dark:text-white"
                       >Cryo-Electron Tomography</span
                     >
                     <a
@@ -465,7 +460,7 @@ const localPiPhoto = getLocalPiPhoto();
 
           <!-- Research 4 -->
           <div
-            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/10 dark:bg-[#0c1626]"
+            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/14 dark:bg-[#111111]"
             role="button"
             tabindex="0"
             aria-expanded="false"
@@ -475,18 +470,18 @@ const localPiPhoto = getLocalPiPhoto();
             <div class="flex items-start justify-between gap-3 sm:gap-4">
               <div class="flex min-w-0 items-start gap-3 sm:gap-4">
                 <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-sky-300"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-white"
                 >
                   <i class="fa-solid fa-volcano"></i>
                 </div>
                 <div class="min-w-0">
                   <span
-                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-sky-400"
+                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-white/80"
                   >
                     Research 4
                   </span>
                   <h4
-                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-sky-400"
+                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-gray-200"
                   >
                     To observe the mechanism of branching and biofilm formation in <em
                       >P. aeruginosa</em
@@ -495,7 +490,7 @@ const localPiPhoto = getLocalPiPhoto();
                 </div>
               </div>
               <div
-                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-sky-400 dark:group-hover:text-[#001f40]"
+                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-white dark:group-hover:text-black"
                 title="Click to expand/collapse"
               >
                 <svg
@@ -529,7 +524,7 @@ const localPiPhoto = getLocalPiPhoto();
                   <div
                     class="flex items-center justify-between pt-1 text-[11px] font-bold text-gray-400 dark:text-gray-400"
                   >
-                    <span class="font-mono text-sky-600 dark:text-sky-400"
+                    <span class="font-mono text-sky-600 dark:text-white"
                       ><em>P. aeruginosa</em></span
                     >
                     <a
@@ -549,8 +544,8 @@ const localPiPhoto = getLocalPiPhoto();
     </div>
   </section>
 
-  <!-- 4. OUR TEAM SECTION (Full Photo with PI Portrait & Hover Reveal) -->
-  <div class="testimonial-slider-area style-1 bg-white py-20 dark:bg-[#070c18]">
+  <!-- 4. OUR TEAM SECTION (Full Photo with Hover Reveal) -->
+  <div class="testimonial-slider-area style-1 bg-white py-20 dark:bg-black">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mb-8">
         <h2 class="font-urbanist text-3xl font-bold text-[#001f40] sm:text-4xl dark:text-white">
@@ -570,26 +565,6 @@ const localPiPhoto = getLocalPiPhoto();
           referrerpolicy="no-referrer"
         />
         <div class="hp-bg-overlay"></div>
-
-        <!-- PI Portrait in Top Right Corner -->
-        <div class="hp-pi-portrait">
-          <img
-            src={localPiPhoto
-              ? url(localPiPhoto)
-              : homepage.team_pi_photo
-                ? url(homepage.team_pi_photo)
-                : pi.photo_url
-                  ? url(pi.photo_url)
-                  : url('/images/home-pi-photo.jpg')}
-            alt={homepage.team_pi_name || pi.name || 'Dr. Ramanujam Srinivasan'}
-            referrerpolicy="no-referrer"
-          />
-          <div class="hp-pi-label">
-            <strong>{homepage.team_pi_name || pi.name || 'Dr. Ramanujam Srinivasan'}</strong>
-            {homepage.team_pi_role || pi.role || 'Principal Investigator'}<br />
-            {homepage.team_pi_subrole || 'Associate Professor, SBS, NISER'}
-          </div>
-        </div>
 
         <!-- Bottom-Left Button that appears on hover -->
         <div class="hp-team-caption">
@@ -634,7 +609,7 @@ const localPiPhoto = getLocalPiPhoto();
       0 8px 10px -6px rgba(0, 31, 64, 0.05);
   }
   :global(.dark) .research-topic-card.is-expanded {
-    border-color: rgba(56, 189, 248, 0.35) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   }
 
@@ -762,7 +737,8 @@ const localPiPhoto = getLocalPiPhoto();
     color: #0ea5e9;
   }
   :global(.dark) .hero-letter:hover .hero-letter-original {
-    color: #38bdf8;
+    color: #ffffff;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
   }
 
   /* Space between expanded words */

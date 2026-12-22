@@ -103,7 +103,7 @@ const orcidUrl =
         <div class="flex items-center gap-2">
           <span
             id="pub-count-badge"
-            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#001f40]/5 text-[#001f40] dark:bg-[#001f40] dark:text-[#7dd3fc] dark:border dark:border-[#7dd3fc]/30"
+            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#001f40]/5 text-[#001f40] dark:bg-black dark:text-white dark:border dark:border-white/25"
           >
             Showing Recent 10
           </span>
@@ -114,14 +114,14 @@ const orcidUrl =
             <button
               id="btn-view-recent"
               type="button"
-              class="px-3.5 py-1.5 rounded-lg transition-all shadow-sm bg-white dark:bg-[#7dd3fc] text-gray-900 dark:text-[#001f40] font-bold"
+              class="px-3.5 py-1.5 rounded-lg transition-all shadow-sm bg-gray-950 dark:bg-black text-white dark:border dark:border-white/25 font-bold"
             >
               Recent 10
             </button>
             <button
               id="btn-view-all"
               type="button"
-              class="px-3.5 py-1.5 rounded-lg transition-all text-gray-600 dark:text-white hover:text-gray-900 dark:hover:text-[#7dd3fc]"
+              class="px-3.5 py-1.5 rounded-lg transition-all text-gray-600 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white"
             >
               All Papers ({publications.length})
             </button>
@@ -171,7 +171,7 @@ const orcidUrl =
 
                       {journalBadge && (
                         <span
-                          class="journal-badge inline-flex items-center h-6 px-2.5 rounded-full font-urbanist text-[11px] font-bold uppercase tracking-wider bg-[#001f40] text-white dark:bg-sky-400 dark:!text-[#001f40] shadow-xs shrink-0 max-w-[130px] truncate"
+                          class="journal-badge inline-flex items-center h-6 px-2.5 rounded-full font-urbanist text-[11px] font-bold uppercase tracking-wider bg-[#001f40] text-white dark:bg-white dark:!text-[#001f40] shadow-xs shrink-0 max-w-[130px] truncate"
                           title={journalBadge}
                         >
                           {journalBadge}
@@ -183,7 +183,7 @@ const orcidUrl =
                           href={doiUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="doi-pill inline-flex items-center h-6 gap-1 px-2 rounded-full bg-[#001f40] text-white dark:bg-sky-400 dark:!text-[#001f40] text-[10px] font-mono font-bold shadow-xs hover:opacity-90 transition-all shrink-0"
+                          class="doi-pill inline-flex items-center h-6 gap-1 px-2 rounded-full bg-[#001f40] text-white dark:bg-white dark:!text-[#001f40] text-[10px] font-mono font-bold shadow-xs hover:opacity-90 transition-all shrink-0"
                           title={`Open DOI: ${cleanDoi}`}
                         >
                           <span class="bg-white/20 dark:bg-black/20 text-white dark:text-[#001f40] text-[9px] font-black uppercase px-1 py-0.5 rounded tracking-wider leading-none">
@@ -294,7 +294,7 @@ const orcidUrl =
           <button
             id="btn-toggle-all-pubs"
             type="button"
-            class="theme-btn inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-2xl shadow-sm hover:shadow transition-all"
+            class="theme-btn inline-flex items-center gap-2 text-sm font-bold shadow-sm hover:shadow transition-all"
           >
             <span>View All Publications ({publications.length})</span>
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -400,14 +400,14 @@ const orcidUrl =
         if (btnRecent && btnAll) {
           if (mode === 'recent') {
             btnRecent.className =
-              'px-3.5 py-1.5 rounded-lg transition-all shadow-sm bg-white dark:bg-[#001f40] text-gray-900 dark:text-white font-bold';
+              'px-3.5 py-1.5 rounded-lg transition-all shadow-sm bg-gray-950 dark:bg-black text-white dark:border dark:border-white/25 font-bold';
             btnAll.className =
-              'px-3.5 py-1.5 rounded-lg transition-all text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white';
+              'px-3.5 py-1.5 rounded-lg transition-all text-gray-600 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white';
           } else {
             btnAll.className =
-              'px-3.5 py-1.5 rounded-lg transition-all shadow-sm bg-white dark:bg-[#001f40] text-gray-900 dark:text-white font-bold';
+              'px-3.5 py-1.5 rounded-lg transition-all shadow-sm bg-gray-950 dark:bg-black text-white dark:border dark:border-white/25 font-bold';
             btnRecent.className =
-              'px-3.5 py-1.5 rounded-lg transition-all text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white';
+              'px-3.5 py-1.5 rounded-lg transition-all text-gray-600 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white';
           }
         }
       }

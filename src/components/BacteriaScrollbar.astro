@@ -194,6 +194,9 @@
 
     if (!wrapper || !thumb) return;
 
+    const wrapperEl = wrapper;
+    const thumbEl = thumb;
+
     // Flagella path elements
     const flagellaPaths = [
       document.getElementById('flagellum-0'),
@@ -245,7 +248,7 @@
         document.documentElement.clientHeight
       );
       const maxScroll = Math.max(docH - windowH, 1);
-      const thumbH = thumb.offsetHeight || 96;
+      const thumbH = thumbEl.offsetHeight || 96;
       const minPadding = 8;
       const travelDistance = Math.max(windowH - thumbH - minPadding * 2, 0);
 
@@ -356,7 +359,7 @@
       bacteriaY += (targetY - bacteriaY) * lerpSpeed;
 
       const combinedRotation = currentRotation + bodyWobble;
-      thumb.style.transform = `translateY(${bacteriaY.toFixed(2)}px) rotate(${combinedRotation.toFixed(2)}deg)`;
+      thumbEl.style.transform = `translateY(${bacteriaY.toFixed(2)}px) rotate(${combinedRotation.toFixed(2)}deg)`;
 
       // Flagella undulation
       updateFlagella(dt, speedNorm);
@@ -397,7 +400,7 @@
       // Reveal bacteria immediately when scrolling
       if (!isVisible) {
         isVisible = true;
-        wrapper.style.opacity = '1';
+        wrapperEl.style.opacity = '1';
       }
       startAnimation();
 
@@ -405,7 +408,7 @@
       if (hideTimeout) clearTimeout(hideTimeout);
       hideTimeout = setTimeout(() => {
         isVisible = false;
-        wrapper.style.opacity = '0';
+        wrapperEl.style.opacity = '0';
       }, 1000);
     }
 
@@ -413,7 +416,7 @@
     const metrics = getMetrics();
     const initProgress = metrics.maxScroll > 0 ? currentScrollY / metrics.maxScroll : 0;
     bacteriaY = metrics.minPadding + initProgress * metrics.travelDistance;
-    thumb.style.transform = `translateY(${bacteriaY.toFixed(2)}px) rotate(0deg)`;
+    thumbEl.style.transform = `translateY(${bacteriaY.toFixed(2)}px) rotate(0deg)`;
 
     // Attach non-intrusive listeners
     window.addEventListener('scroll', onScroll, { passive: true });

@@ -253,7 +253,7 @@ function transformRow(row, type) {
         full_description: row.full_description || row.description || '',
         funding_grant: row.funding_grant || row.grant || '',
         lead_members: row.lead_members || '',
-        image_url: row.image_url ? formatDriveUrl(row.image_url) : '/images/research-placeholder.svg',
+        image_url: row.image_url ? formatDriveUrl(row.image_url) : '',
         status: row.status || 'Active',
         tags,
         order,
@@ -598,52 +598,28 @@ export const FALLBACK_DATA = {
 
   research: [
     {
-      id: 'synbio-tools',
-      title: 'SynBio Tools and Methods',
-      short_summary: 'Developing modular synthetic biology platforms, orthogonal genetic switches, and programmable artificial transcription factors.',
-      full_description: 'We develop robust genetic toolkits that allow fine-tuned, predictable expression of single genes and complex metabolic pathways. Our focus spans synthetic promoter engineering, CRISPR-based genomic integration architectures, and programmable transcription factors that do not interfere with native host regulatory networks.',
-      funding_grant: 'Emmy Noether Program (DFG) — 2.4M €',
-      lead_members: 'Dr. Ramanujam Srinivasan, Dr. Sandie Lai, Shanna Gu',
-      image_url: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800',
+      id: 'ftsz-drug-screening',
+      title: 'Small-Molecule Drug Screening Targeting Bacterial FtsZ',
+      short_summary: 'Identifying and characterizing novel antimicrobial compounds that disrupt FtsZ polymerization, GTPase activity, and Z-ring assembly during bacterial cell division.',
+      full_description: 'FtsZ, the prokaryotic homologue of eukaryotic tubulin, is an essential cytoskeletal GTPase that initiates bacterial cytokinesis by polymerizing into a dynamic contractile scaffold—the Z-ring—at midcell. Because it is conserved across diverse bacteria yet structurally distinct from tubulin, FtsZ represents a compelling target for next-generation antibiotics capable of bypassing existing resistance mechanisms. Our laboratory employs cell-based phenotypic screening assays (including fission yeast heterologous expression platforms amenable to high-throughput microscopy) alongside in vivo Z-ring localization and biochemical assays to discover small-molecule inhibitors that perturb FtsZ assembly dynamics. We further investigate the structural determinants of inhibitor sensitivity and resistance—such as salt-bridge networks governing access to the inter-domain binding cleft—to guide the evaluation of effective bacterial division inhibitors with minimal eukaryotic cytotoxicity.',
+      funding_grant: '',
+      lead_members: '',
+      image_url: '',
       status: 'Active',
-      tags: ['Genetic Switches', 'CRISPR Tools', 'Orthogonal Regulators'],
+      tags: ['FtsZ', 'Drug Screening', 'Cell Division', 'Z-Ring', 'Antimicrobials'],
       order: 1,
     },
     {
-      id: 'circular-bioeconomy',
-      title: 'Boosting the Circular Bioeconomy',
-      short_summary: 'Harnessing microbial chassis to valorize agricultural and industrial side-streams into value-added chemicals.',
-      full_description: 'Transforming waste biomass into high-value chemical building blocks and pharmaceuticals. We engineer non-conventional yeasts and bacterial hosts capable of metabolizing complex carbon sources with high atom efficiency, reducing dependence on petrochemical inputs.',
-      funding_grant: 'BMBF Bioeconomy Grant — 850k €',
-      lead_members: 'Madhushruti Borah, Hugo Rietdijk',
-      image_url: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=800',
+      id: 'pseudomonas-mincde-swarming',
+      title: 'Swarming Motility & Spatial Regulation in Pseudomonas MinCDE Mutants',
+      short_summary: 'Investigating how perturbation of the MinCDE cell-division site selection system alters surface swarming behavior, cell morphology, and collective motility in Pseudomonas.',
+      full_description: 'Swarming motility in Pseudomonas is a coordinated, multicellular surface translocation process integrating flagellar propulsion, cell-shape mechanics, biosurfactant secretion, and population-level spatial organization. In rod-shaped bacteria, the MinCDE system spatially restricts Z-ring assembly to midcell through pole-to-pole oscillation of MinC and MinD regulated by MinE, preventing aberrant polar divisions and minicell formation. Perturbing MinCDE homeostasis alters cell length, division symmetry, and polar organization, raising key questions about how intracellular division-site regulators influence collective surface motility and colony patterning. Combining bacterial genetics, quantitative swarming plate assays, and live-cell phase-contrast and fluorescence microscopy, we examine how MinCDE mutants affect cell-length distributions, flagellar activity, tendril branching dynamics, and coordinated colony expansion during swarming in Pseudomonas.',
+      funding_grant: '',
+      lead_members: '',
+      image_url: '',
       status: 'Active',
-      tags: ['Sustainability', 'Metabolic Engineering', 'Biovalorization'],
+      tags: ['Pseudomonas', 'MinCDE', 'Swarming Motility', 'Cell Division', 'Spatial Regulation'],
       order: 2,
-    },
-    {
-      id: 'combinatorial-optimization',
-      title: 'Combinatorial Optimization & High-Throughput Screening',
-      short_summary: 'Accelerating pathway balancing using automated robotic assembly, biosensor-guided selection, and microfluidics.',
-      full_description: 'Traditional rational engineering is limited by metabolic bottlenecks and toxic intermediate accumulation. We combine multiplexed assembly standards with genetically encoded biosensors to screen millions of pathway variants in microplate and droplet systems.',
-      funding_grant: 'COMPLATn Project — DFG',
-      lead_members: 'Shanna Gu, Alex Wall',
-      image_url: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=800',
-      status: 'Active',
-      tags: ['Robotics', 'Biosensors', 'High-Throughput'],
-      order: 3,
-    },
-    {
-      id: 'mycelium-materials',
-      title: 'Sustainable Mycelium Material Production',
-      short_summary: 'Engineering fungal mycelium to synthesize next-generation biodegradable composites and advanced biomaterials.',
-      full_description: 'In close collaboration with the Fraunhofer Institute for Applied Polymer Research IAP (Potsdam-Golm), we investigate genetic determinants of hyphal branching, cell wall cross-linking, and functionalized mycelial leather and packaging materials under the MyPro initiative.',
-      funding_grant: 'VolkswagenStiftung MyPro Project — 1.3M €',
-      lead_members: 'Patrick Nellen, Dr. Ramanujam Srinivasan',
-      image_url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=800',
-      status: 'Active',
-      tags: ['Biomaterials', 'Fungal Mycelium', 'MyPro'],
-      order: 4,
     },
   ],
 
@@ -1220,9 +1196,30 @@ export async function fetchPublications(customUrl = SHEET_URLS.publications) {
   return FALLBACK_DATA.publications;
 }
 
+const LEGACY_TEMPLATE_RESEARCH_KEYS = new Set([
+  'bacterial-cytoskeleton|Bacterial Cytoskeleton & Cell Division (Divisome)',
+  'plasmid-segregation|DNA Segregation & Cytoskeletal Motors',
+  'cell-shape-morphogenesis|Bacterial Morphogenesis & Cell Shape Control',
+  'super-resolution-imaging|Advanced Live-Cell & Super-Resolution Imaging',
+]);
+
 export async function fetchResearch(customUrl = SHEET_URLS.research) {
   const data = await fetchSheetData(customUrl, 'research');
-  return data.length > 0 ? data : FALLBACK_DATA.research;
+  if (Array.isArray(data) && data.length > 0) {
+    const isUnmodifiedLegacySeed =
+      data.length === LEGACY_TEMPLATE_RESEARCH_KEYS.size &&
+      data.every((item) => LEGACY_TEMPLATE_RESEARCH_KEYS.has(`${item.id}|${item.title}`));
+
+    if (isUnmodifiedLegacySeed) {
+      console.warn(
+        '[fetchResearch] Live Google Sheet still contains the legacy template rows. Serving local synced src/data/research.json until the Research tab is updated.'
+      );
+      return getLocalJsonData('research') || FALLBACK_DATA.research;
+    }
+
+    return data;
+  }
+  return getLocalJsonData('research') || FALLBACK_DATA.research;
 }
 
 export async function fetchNews(customUrl = SHEET_URLS.news) {
@@ -1336,7 +1333,7 @@ export async function fetchHomepage() {
     hero_subtitle: 'National Institute of Science Education and Research (NISER), India',
     hero_image: '/images/hero-img.png',
 
-    cta1_title: 'Explore Our\nResearch Thrusts',
+    cta1_title: 'Explore Our\nResearch Topics',
     cta1_btn_text: 'Our Research',
     cta1_btn_link: '/research',
 

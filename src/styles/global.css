@@ -16,7 +16,7 @@
 :where(.dark) {
   --page-bg: #000000; /* Completely black background in dark mode */
   --synbio-navy: #001f40;
-  --synbio-blue-card: #001f40; /* Dark blue cards in dark mode */
+  --synbio-blue-card: #111111; /* Refined neutral charcoal cards in dark mode */
 }
 
 @layer base {
@@ -86,37 +86,40 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 34px;
-  border-radius: 9999px;
+  padding: 10px 22px;
+  border-radius: 0.5rem;
   font-family: 'Urbanist', sans-serif;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
   color: #ffffff;
-  background-color: #001f40;
-  border: 1.5px solid #001f40;
-  transition: all 0.35s ease-out;
+  background-color: #0a0f18;
+  border: 1px solid rgba(0, 0, 0, 0.85);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease-out;
   text-decoration: none;
-  line-height: 1.5;
+  line-height: 1.4;
   cursor: pointer;
 }
 
 .theme-btn:hover {
-  background-color: #0a3366;
-  border-color: #0a3366;
+  background-color: #001f40;
+  border-color: #001f40;
   color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 31, 64, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
 .theme-btn.theme-btn-white {
-  background-color: #ffffff;
-  color: #001f40;
-  border-color: #ffffff;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 .theme-btn.theme-btn-white:hover {
-  background-color: #f0f4fa;
-  color: #001f40;
+  background-color: #0f172a;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
 }
 
 .circle-arrow-btn {
@@ -589,28 +592,30 @@
 .hp-team-caption a.hp-team-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: #f7941d;
+  gap: 8px;
+  background: #000000;
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  padding: 12px 26px;
-  border-radius: 30px;
-  box-shadow: 0 4px 16px rgba(247, 148, 29, 0.4);
-  transition: all 0.3s ease;
+  padding: 10px 20px;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: all 0.25s ease;
 }
 
 @media (max-width: 640px) {
   .hp-team-caption a.hp-team-link {
     font-size: 13px;
-    padding: 9px 18px;
+    padding: 8px 16px;
   }
 }
 
 .hp-team-caption a.hp-team-link:hover {
-  background: #fff;
-  color: #001f40;
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
 }
 
 .hp-team-caption a.hp-team-link svg {
@@ -636,7 +641,7 @@
 }
 
 :where(.dark) .info-card.style-3 {
-  background-color: #12223d;
+  background-color: #111111;
 }
 
 .info-card.style-3 .overlay {
@@ -681,7 +686,7 @@
 }
 
 :where(.dark) .header-menu-area {
-  background-color: #070c18;
+  background-color: #000000;
 }
 
 .main-menu ul {
@@ -733,8 +738,8 @@
    DARK MODE SYSTEM RULES
    - Background: Completely Black (#000000)
    - Texts: Completely White (#ffffff)
-   - Cards: Light blue in day mode (#c8dff5), Dark blue in dark mode (#001f40) with White text
-   - Arrows & Dark Blue Buttons: Light Blue (#7dd3fc)
+   - Cards: Light blue in day mode (#c8dff5), Neutral charcoal in dark mode (#111111) with White text
+   - Arrows & Solid Badges: White (#ffffff) in Dark Mode
    ============================================================================ */
 
 /* 1. Global Background and Text Color Enforcements */
@@ -791,7 +796,10 @@
 
 :where(.dark) .main-menu ul li.active a,
 :where(.dark) .main-menu ul li a:hover {
-  color: #7dd3fc !important; /* Light blue accent */
+  color: #ffffff !important;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
 }
 
 /* 2. Cards: Light Blue in Day Mode, Dark Blue in Dark Mode */
@@ -804,10 +812,10 @@
 
 :where(.dark) .synbio-card,
 :where(.dark) .research-card {
-  background-color: #001f40 !important; /* Dark blue in dark mode */
-  border-color: rgba(255, 255, 255, 0.15) !important;
+  background-color: #111111 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
   color: #ffffff !important;
-  box-shadow: 0 12px 36px rgba(0, 31, 64, 0.7) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65) !important;
 }
 
 :where(.dark) .synbio-card h1,
@@ -825,10 +833,10 @@
 }
 
 :where(.dark) .post-card.style-2 .content {
-  background-color: #001f40 !important; /* Dark blue in dark mode */
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background-color: #111111 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   color: #ffffff !important;
-  box-shadow: 0 10px 30px rgba(0, 31, 64, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
 }
 
 :where(.dark) .post-card.style-2 .content .title,
@@ -843,8 +851,8 @@
 }
 
 :where(.dark) .member-card {
-  background-color: #001f40;
-  border-color: rgba(255, 255, 255, 0.15);
+  background-color: #111111;
+  border-color: rgba(255, 255, 255, 0.14);
   color: #ffffff !important;
 }
 
@@ -871,8 +879,8 @@
 }
 
 :where(.dark) .info-card.style-3 {
-  background-color: #001f40 !important; /* Dark blue in dark mode */
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background-color: #111111 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   color: #ffffff !important;
 }
 
@@ -880,63 +888,63 @@
   color: #ffffff !important;
 }
 
-/* 3. Dark Blue Buttons & Arrows: Light Blue (#7dd3fc) in Dark Mode */
+/* 3. Primary Action Buttons: Sleek Black Style matching Publications toggle */
 :where(.dark) .theme-btn {
-  background-color: #7dd3fc !important; /* Light blue button */
-  border-color: #7dd3fc !important;
-  color: #001f40 !important; /* Dark blue text for maximum crisp contrast */
-  font-weight: 800 !important;
-  box-shadow: 0 4px 16px rgba(125, 211, 252, 0.35) !important;
+  background-color: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
 }
 
 :where(.dark) .theme-btn:hover {
-  background-color: #bae6fd !important;
-  border-color: #bae6fd !important;
-  color: #001f40 !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(125, 211, 252, 0.55) !important;
+  background-color: #0f172a !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65) !important;
 }
 
 :where(.dark) .theme-btn.theme-btn-white {
-  background-color: #7dd3fc !important;
-  border-color: #7dd3fc !important;
-  color: #001f40 !important;
+  background-color: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
 }
 
 :where(.dark) .theme-btn.theme-btn-white:hover {
-  background-color: #bae6fd !important;
-  border-color: #bae6fd !important;
-  color: #001f40 !important;
+  background-color: #0f172a !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #ffffff !important;
 }
 
 :where(.dark) .circle-arrow-btn {
-  background-color: #7dd3fc !important; /* Light blue circle button */
-  color: #001f40 !important;
-  box-shadow: 0 4px 16px rgba(125, 211, 252, 0.4) !important;
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.18) !important;
 }
 
 :where(.dark) .circle-arrow-btn:hover {
-  background-color: #bae6fd !important;
-  color: #001f40 !important;
+  background-color: #e5e7eb !important;
+  color: #111111 !important;
   transform: scale(1.08) !important;
 }
 
 :where(.dark) .circle-arrow-btn svg,
 :where(.dark) .circle-arrow-btn i {
-  stroke: #001f40 !important;
-  color: #001f40 !important;
+  stroke: #111111 !important;
+  color: #111111 !important;
 }
 
 :where(.dark) .post-card.style-2 > .btn-wrapper .circle-arrow-btn {
-  background-color: #7dd3fc !important;
-  color: #001f40 !important;
-  box-shadow: 0 4px 18px rgba(125, 211, 252, 0.45) !important;
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.2) !important;
 }
 
 :where(.dark) .post-card.style-2 > .btn-wrapper .circle-arrow-btn svg,
 :where(.dark) .post-card.style-2 > .btn-wrapper .circle-arrow-btn i {
-  stroke: #001f40 !important;
-  color: #001f40 !important;
+  stroke: #111111 !important;
+  color: #111111 !important;
 }
 
 :where(.dark) .text-btn {
@@ -947,59 +955,61 @@
 :where(.dark) .text-btn i,
 :where(.dark) [class*="text-btn"] svg,
 :where(.dark) [class*="text-btn"] i {
-  stroke: #7dd3fc !important; /* Light blue arrow */
-  color: #7dd3fc !important;
+  stroke: #ffffff !important;
+  color: #ffffff !important;
 }
 
 :where(.dark) .text-btn:hover svg,
 :where(.dark) .text-btn:hover i {
-  stroke: #bae6fd !important;
-  color: #bae6fd !important;
+  stroke: #e5e7eb !important;
+  color: #e5e7eb !important;
 }
 
 :where(.dark) .hp-team-caption a.hp-team-link {
-  background: #7dd3fc !important;
-  color: #001f40 !important;
+  background: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
 }
 
 :where(.dark) .hp-team-caption a.hp-team-link svg {
-  stroke: #001f40 !important;
-  color: #001f40 !important;
+  stroke: #ffffff !important;
+  color: #ffffff !important;
 }
 
 :where(.dark) .hp-team-caption a.hp-team-link:hover {
-  background: #bae6fd !important;
-  color: #001f40 !important;
+  background: #0f172a !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #ffffff !important;
 }
 
 :where(.dark) #carousel-prev-btn,
 :where(.dark) #carousel-next-btn {
-  background-color: #7dd3fc !important;
-  border-color: #7dd3fc !important;
-  color: #001f40 !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #111111 !important;
 }
 
 :where(.dark) #carousel-prev-btn svg,
 :where(.dark) #carousel-next-btn svg {
-  stroke: #001f40 !important;
+  stroke: #111111 !important;
 }
 
 :where(.dark) .journal-badge,
 :where(.dark) .doi-pill,
 :where(.dark) .single-tag {
-  background-color: #7dd3fc !important;
-  color: #001f40 !important;
-  border-color: #7dd3fc !important;
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border-color: #ffffff !important;
   font-weight: 800 !important;
 }
 
 :where(.dark) .doi-pill span.bg-white\/20 {
-  background-color: #001f40 !important;
-  color: #7dd3fc !important;
+  background-color: #111111 !important;
+  color: #ffffff !important;
 }
 
 :where(.dark) .doi-pill svg {
-  stroke: #001f40 !important;
+  stroke: #111111 !important;
 }
 
 /* 4. Search and Input Fields in Dark Mode */
