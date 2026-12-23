@@ -65,6 +65,7 @@ export const SHEET_URLS = new Proxy({}, {
       alumni: 'Alumni',
       photos: 'Team Photos',
       team_photos: 'Team Photos',
+      project_pics: 'project_pics',
       homepage: 'Homepage',
       home: 'Homepage',
     };
@@ -599,27 +600,51 @@ export const FALLBACK_DATA = {
   research: [
     {
       id: 'ftsz-drug-screening',
-      title: 'Small-Molecule Drug Screening Targeting Bacterial FtsZ',
-      short_summary: 'Identifying and characterizing novel antimicrobial compounds that disrupt FtsZ polymerization, GTPase activity, and Z-ring assembly during bacterial cell division.',
-      full_description: 'FtsZ, the prokaryotic homologue of eukaryotic tubulin, is an essential cytoskeletal GTPase that initiates bacterial cytokinesis by polymerizing into a dynamic contractile scaffold—the Z-ring—at midcell. Because it is conserved across diverse bacteria yet structurally distinct from tubulin, FtsZ represents a compelling target for next-generation antibiotics capable of bypassing existing resistance mechanisms. Our laboratory employs cell-based phenotypic screening assays (including fission yeast heterologous expression platforms amenable to high-throughput microscopy) alongside in vivo Z-ring localization and biochemical assays to discover small-molecule inhibitors that perturb FtsZ assembly dynamics. We further investigate the structural determinants of inhibitor sensitivity and resistance—such as salt-bridge networks governing access to the inter-domain binding cleft—to guide the evaluation of effective bacterial division inhibitors with minimal eukaryotic cytotoxicity.',
+      title: 'Small-Molecule Drug Screening Targeting Bacterial FtsZ & Cell Division',
+      short_summary: 'Investigating the effects of small-molecule inhibitors on E. coli and bacterial cell division by targeting FtsZ polymerization, GTPase activity, and contractile Z-ring assembly.',
+      full_description: 'Bacterial cell division is an essential, tightly orchestrated process critical for reproduction and survival. At its core lies FtsZ, the prokaryotic homologue of eukaryotic tubulin, which polymerizes into a dynamic contractile scaffold—the Z-ring—at midcell to constrict the cell and coordinate new cell wall synthesis. Because FtsZ is conserved across diverse bacteria yet structurally distinct from tubulin, it is a compelling target for next-generation antimicrobials capable of bypassing existing resistance mechanisms. Our laboratory evaluates the effects of candidate drugs on E. coli cell division and employs cell-based phenotypic screening assays (including fission yeast heterologous expression platforms amenable to high-throughput microscopy) alongside in vivo Z-ring localization and biochemical assays to discover compounds that perturb FtsZ assembly dynamics. We further examine the structural determinants of inhibitor sensitivity and resistance—such as salt-bridge networks governing access to the inter-domain binding cleft—to guide the discovery of division inhibitors with minimal eukaryotic cytotoxicity.',
       funding_grant: '',
       lead_members: '',
-      image_url: '',
+      image_url: '/images/project%20images/screening.jpg',
       status: 'Active',
-      tags: ['FtsZ', 'Drug Screening', 'Cell Division', 'Z-Ring', 'Antimicrobials'],
+      tags: ['FtsZ', 'Drug Screening', 'E. coli', 'Cell Division', 'Z-Ring', 'Antimicrobials'],
       order: 1,
     },
     {
       id: 'pseudomonas-mincde-swarming',
-      title: 'Swarming Motility & Spatial Regulation in Pseudomonas MinCDE Mutants',
-      short_summary: 'Investigating how perturbation of the MinCDE cell-division site selection system alters surface swarming behavior, cell morphology, and collective motility in Pseudomonas.',
-      full_description: 'Swarming motility in Pseudomonas is a coordinated, multicellular surface translocation process integrating flagellar propulsion, cell-shape mechanics, biosurfactant secretion, and population-level spatial organization. In rod-shaped bacteria, the MinCDE system spatially restricts Z-ring assembly to midcell through pole-to-pole oscillation of MinC and MinD regulated by MinE, preventing aberrant polar divisions and minicell formation. Perturbing MinCDE homeostasis alters cell length, division symmetry, and polar organization, raising key questions about how intracellular division-site regulators influence collective surface motility and colony patterning. Combining bacterial genetics, quantitative swarming plate assays, and live-cell phase-contrast and fluorescence microscopy, we examine how MinCDE mutants affect cell-length distributions, flagellar activity, tendril branching dynamics, and coordinated colony expansion during swarming in Pseudomonas.',
+      title: 'Swarming Motility in Pseudomonas aeruginosa MinCDE & Flagellar Mutants',
+      short_summary: 'Examining how MinCDE division-site regulators and flagellar proteins coordinate collective swarming motility, cell morphology, and surface colonization in Pseudomonas aeruginosa.',
+      full_description: 'Swarming motility in Pseudomonas aeruginosa is a coordinated, multicellular behavior that enables rapid surface colonization through a complex interplay of flagellar-driven propulsion, quorum sensing, biosurfactant secretion, cell-shape mechanics, and population-level spatial organization. In rod-shaped bacteria, the MinCDE system spatially restricts Z-ring assembly to midcell through pole-to-pole oscillation of MinC and MinD regulated by MinE, preventing aberrant polar divisions and minicell formation. Perturbing either MinCDE homeostasis or flagellar components alters cell length, division symmetry, force generation, and tendril patterning. Combining bacterial genetics, quantitative swarming plate assays, and live-cell phase-contrast and fluorescence microscopy, we investigate how MinCDE and flagellar mutants shape collective surface motility, intercellular communication, and community expansion in Pseudomonas aeruginosa.',
+      funding_grant: '',
+      lead_members: '',
+      image_url: '/images/project%20images/Swarming.png',
+      status: 'Active',
+      tags: ['Pseudomonas aeruginosa', 'MinCDE', 'Flagellar Proteins', 'Swarming Motility', 'Quorum Sensing'],
+      order: 2,
+    },
+    {
+      id: 'cryo-electron-tomography',
+      title: 'Cryo-Electron Tomography of Cellular Macromolecular Machines',
+      short_summary: 'Visualizing the nanoscale three-dimensional architecture of macromolecular complexes in their native cellular environment using Cryo-Electron Tomography (Cryo-ET).',
+      full_description: 'We use Cryo-Electron Tomography (Cryo-ET) to resolve the nanoscale three-dimensional architecture of cellular structures directly within intact cells. By rapidly freezing biological specimens at cryogenic temperatures and acquiring tilt-series images with an electron microscope, we capture native-state 3D snapshots of macromolecular complexes at nanometer resolution without chemical fixation or staining artifacts. Our work focuses on understanding how cytoskeletal and division-associated proteins assemble into functional molecular machines and how their spatial organization and activity are regulated within the crowded cellular milieu.',
       funding_grant: '',
       lead_members: '',
       image_url: '',
       status: 'Active',
-      tags: ['Pseudomonas', 'MinCDE', 'Swarming Motility', 'Cell Division', 'Spatial Regulation'],
-      order: 2,
+      tags: ['Cryo-Electron Tomography', 'Cryo-ET', 'Structural Biology', 'Macromolecular Complexes'],
+      order: 3,
+    },
+    {
+      id: 'pseudomonas-branching-biofilm',
+      title: 'Branching Dynamics & Biofilm Formation in Pseudomonas aeruginosa',
+      short_summary: 'Investigating the mechanisms governing tendril branching, extracellular matrix assembly, and antibiotic-tolerant biofilm development in Pseudomonas aeruginosa.',
+      full_description: 'Pseudomonas aeruginosa is a Gram-negative opportunistic pathogen renowned for its ability to form structured biofilms—complex multicellular communities embedded within a self-produced matrix of extracellular polymeric substances (EPS). Biofilm-associated cells exhibit elevated tolerance to antibiotics and disinfectants, making chronic infections such as pneumonia, urinary tract infections, and wound infections difficult to eradicate. We investigate the cellular and physical mechanisms driving colony branching and biofilm morphogenesis in P. aeruginosa to reveal principles that can guide new strategies for preventing and treating biofilm-associated infections.',
+      funding_grant: '',
+      lead_members: '',
+      image_url: '',
+      status: 'Active',
+      tags: ['Pseudomonas aeruginosa', 'Biofilm Formation', 'Branching', 'Extracellular Matrix', 'Opportunistic Pathogen'],
+      order: 4,
     },
   ],
 
@@ -1062,6 +1087,32 @@ export function getLocalGalleryPhotos() {
   return slides;
 }
 
+export function getLocalHeroImage() {
+  if (!fs || !path) return '';
+  const dir = path.resolve('public/images');
+  const heroNames = ['hero-img', 'hero-image', 'hero_img', 'hero_image', 'hero'];
+  try {
+    if (fs.existsSync(dir)) {
+      const files = fs.readdirSync(dir);
+      for (const name of heroNames) {
+        const match = files.find((f) => {
+          const parsed = path.parse(f);
+          return parsed.name.toLowerCase() === name && /\.(jpe?g|png|webp|avif)$/i.test(parsed.ext);
+        });
+        if (match) {
+          let version = '';
+          try {
+            const stat = fs.statSync(path.join(dir, match));
+            version = `?v=${Math.floor(stat.mtimeMs)}`;
+          } catch (e) {}
+          return `/images/${encodeURIComponent(match)}${version}`;
+        }
+      }
+    }
+  } catch (e) {}
+  return '';
+}
+
 export function getLocalHomepageTeamPhoto() {
   if (!fs || !path) return '';
   const searchCandidates = [
@@ -1196,30 +1247,113 @@ export async function fetchPublications(customUrl = SHEET_URLS.publications) {
   return FALLBACK_DATA.publications;
 }
 
-const LEGACY_TEMPLATE_RESEARCH_KEYS = new Set([
-  'bacterial-cytoskeleton|Bacterial Cytoskeleton & Cell Division (Divisome)',
-  'plasmid-segregation|DNA Segregation & Cytoskeletal Motors',
-  'cell-shape-morphogenesis|Bacterial Morphogenesis & Cell Shape Control',
-  'super-resolution-imaging|Advanced Live-Cell & Super-Resolution Imaging',
-]);
+export function getLocalProjectImages() {
+  if (!fs || !path) return [];
+  const candidateDirs = [
+    { dir: path.resolve('public/images/project images'), prefix: '/images/project%20images/' },
+    { dir: path.resolve('public/images/project-images'), prefix: '/images/project-images/' },
+    { dir: path.resolve('public/images/project_images'), prefix: '/images/project_images/' },
+    { dir: path.resolve('public/images/project_pics'), prefix: '/images/project_pics/' },
+  ];
 
-export async function fetchResearch(customUrl = SHEET_URLS.research) {
-  const data = await fetchSheetData(customUrl, 'research');
-  if (Array.isArray(data) && data.length > 0) {
-    const isUnmodifiedLegacySeed =
-      data.length === LEGACY_TEMPLATE_RESEARCH_KEYS.size &&
-      data.every((item) => LEGACY_TEMPLATE_RESEARCH_KEYS.has(`${item.id}|${item.title}`));
+  const found = [];
+  const seenFiles = new Set();
+  for (const { dir, prefix } of candidateDirs) {
+    try {
+      if (fs.existsSync(dir)) {
+        const files = fs.readdirSync(dir);
+        for (const file of files) {
+          if (/\.(jpe?g|png|webp|avif|gif)$/i.test(file) && !seenFiles.has(file.toLowerCase())) {
+            seenFiles.add(file.toLowerCase());
+            let version = '';
+            try {
+              const stat = fs.statSync(path.join(dir, file));
+              version = `?v=${Math.floor(stat.mtimeMs)}`;
+            } catch (e) {}
+            const rawName = path.parse(file).name;
+            found.push({
+              file,
+              stem: rawName.toLowerCase().replace(/[^a-z0-9]/g, ''),
+              url: `${prefix}${encodeURIComponent(file)}${version}`,
+            });
+          }
+        }
+      }
+    } catch (e) {}
+  }
+  return found;
+}
 
-    if (isUnmodifiedLegacySeed) {
-      console.warn(
-        '[fetchResearch] Live Google Sheet still contains the legacy template rows. Serving local synced src/data/research.json until the Research tab is updated.'
+export async function fetchProjectPics(customUrl = SHEET_URLS.project_pics) {
+  try {
+    const pics = await fetchSheetData(customUrl, 'photos');
+    if (Array.isArray(pics) && pics.length > 0) {
+      return pics.filter((p) => p && p.url && p.url.trim().length > 0);
+    }
+  } catch (e) {
+    // Non-fatal if project_pics tab is absent
+  }
+  return [];
+}
+
+function enrichResearchWithImages(topics, projectPics = []) {
+  if (!Array.isArray(topics) || topics.length === 0) return topics;
+  const localFiles = getLocalProjectImages();
+  const usedLocalStems = new Set();
+
+  return topics.map((topic, idx) => {
+    const orderNum = parseInt(topic.order, 10) || idx + 1;
+    const idCompact = String(topic.id || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const haystackCompact = `${topic.id || ''} ${topic.title || ''} ${(topic.tags || []).join(' ')}`
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+
+    // 1. Prefer matching local image inside public/images/project images/
+    let matchedLocal = localFiles.find(
+      (f) => !usedLocalStems.has(f.stem) && f.stem && f.stem === idCompact
+    );
+    if (!matchedLocal) {
+      matchedLocal = localFiles.find(
+        (f) => !usedLocalStems.has(f.stem) && /^\d+$/.test(f.stem) && parseInt(f.stem, 10) === orderNum
       );
-      return getLocalJsonData('research') || FALLBACK_DATA.research;
+    }
+    if (!matchedLocal) {
+      matchedLocal = localFiles.find(
+        (f) => !usedLocalStems.has(f.stem) && f.stem.length >= 4 && haystackCompact.includes(f.stem)
+      );
     }
 
-    return data;
-  }
-  return getLocalJsonData('research') || FALLBACK_DATA.research;
+    if (matchedLocal) {
+      usedLocalStems.add(matchedLocal.stem);
+      return { ...topic, image_url: matchedLocal.url };
+    }
+
+    // 2. Otherwise keep explicit image_url from the Research sheet tab
+    if (topic.image_url && topic.image_url.trim().length > 0) {
+      return topic;
+    }
+
+    // 3. Otherwise fall back to the project_pics Google Sheet tab (match by order)
+    const matchedPic = projectPics.find((p) => parseInt(p.order, 10) === orderNum);
+    if (matchedPic && matchedPic.url) {
+      return { ...topic, image_url: matchedPic.url };
+    }
+
+    return topic;
+  });
+}
+
+export async function fetchResearch(customUrl = SHEET_URLS.research) {
+  const [data, projectPics] = await Promise.all([
+    fetchSheetData(customUrl, 'research'),
+    fetchProjectPics(),
+  ]);
+
+  const baseTopics = Array.isArray(data) && data.length > 0
+    ? data
+    : (getLocalJsonData('research') || FALLBACK_DATA.research);
+
+  return enrichResearchWithImages(baseTopics, projectPics);
 }
 
 export async function fetchNews(customUrl = SHEET_URLS.news) {
@@ -1348,7 +1482,7 @@ export async function fetchHomepage() {
     publications_count: 3,
 
     team_title: 'Our Team',
-    team_photo: '/images/home-team-photo.jpg',
+    team_photo: '/images/home-team-photo.jpeg',
     team_pi_photo: '/images/member_pics/pi.jpg',
     team_pi_name: 'Dr. Ramanujam Srinivasan (Srini)',
     team_pi_role: 'Principal Investigator',
@@ -1420,6 +1554,11 @@ export async function fetchHomepage() {
         order: i,
       });
     }
+  }
+
+  // Accept sheet key alias 'home_team_photo' for 'team_photo'
+  if (homeData.home_team_photo && (!homeData.team_photo || homeData.team_photo === '/images/home-team-photo.jpeg')) {
+    homeData.team_photo = homeData.home_team_photo;
   }
 
   // Sort research blocks if any were parsed

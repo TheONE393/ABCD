@@ -3,11 +3,51 @@ import Layout from '../layouts/Layout.astro';
 import { url } from '../lib/paths.js';
 import {
   fetchHomepage,
+  fetchResearch,
+  getLocalHeroImage,
   getLocalHomepageTeamPhoto,
 } from '../lib/fetchSheetData.js';
 
 const homepage = await fetchHomepage();
+const researchTopics = await fetchResearch();
+const localHeroImage = getLocalHeroImage();
 const localTeamPhoto = getLocalHomepageTeamPhoto();
+
+const SCIENTIFIC_TERM_RE =
+  /(\b(?:Pseudomonas aeruginosa|P\. aeruginosa|Pseudomonas|Escherichia coli|E\. coli|Staphylococcus aureus|S\. aureus|Bacillus|Asgard archaea)\b)/g;
+
+function splitScientificText(text: string): Array<{ text: string; italic: boolean }> {
+  return String(text || '')
+    .split(SCIENTIFIC_TERM_RE)
+    .map((part, idx) => ({ text: part, italic: idx % 2 === 1 }))
+    .filter((part) => part.text.length > 0);
+}
+
+function getTopicIcon(project: any): string {
+  const haystack = `${project.id || ''} ${project.title || ''} ${(project.tags || []).join(' ')}`.toLowerCase();
+  if (haystack.includes('ftsz') || haystack.includes('drug') || haystack.includes('z-ring')) {
+    return 'fa-solid fa-cubes-stacked';
+  }
+  if (haystack.includes('swarm') || haystack.includes('mincde') || haystack.includes('flagell')) {
+    return 'fa-solid fa-dna';
+  }
+  if (haystack.includes('cryo') || haystack.includes('tomograph')) {
+    return 'fa-solid fa-microscope';
+  }
+  if (haystack.includes('biofilm') || haystack.includes('branching')) {
+    return 'fa-solid fa-circle-nodes';
+  }
+  return 'fa-solid fa-flask';
+}
+
+function getTopicLabel(project: any): string {
+  const haystack = `${project.id || ''} ${project.title || ''}`.toLowerCase();
+  if (haystack.includes('ftsz') || haystack.includes('drug')) return 'Drug Screening';
+  if (haystack.includes('swarm') || haystack.includes('mincde')) return 'Pseudomonas aeruginosa';
+  if (haystack.includes('cryo')) return 'Cryo-Electron Tomography';
+  if (haystack.includes('biofilm')) return 'P. aeruginosa Biofilms';
+  return (project.tags && project.tags[0]) || 'Research Topic';
+}
 ---
 
 <Layout title="The ABCD Lab">
@@ -101,9 +141,15 @@ const localTeamPhoto = getLocalHomepageTeamPhoto();
           class="card-flip-3d relative flex w-full max-w-4xl items-center justify-center overflow-hidden rounded-3xl border border-gray-200/80 bg-white p-4 shadow-xl sm:p-8 dark:border-white/14 dark:bg-[#111111]"
         >
           <img
-            src={homepage.hero_image ? url(homepage.hero_image) : url('/images/hero-img.png')}
+            src={localHeroImage
+              ? url(localHeroImage)
+              : homepage.hero_image
+                ? url(homepage.hero_image)
+                : url('/images/hero-img.png')}
             class="h-auto max-h-[500px] w-full object-contain transition-transform duration-700 hover:scale-102"
             alt="The ABCD Lab overview"
+            loading="eager"
+            decoding="sync"
             referrerpolicy="no-referrer"
           />
         </div>
@@ -220,325 +266,89 @@ const localTeamPhoto = getLocalHomepageTeamPhoto();
           </div>
         </div>
 
-        <!-- Right Column: 4 Click-to-Expand Research Topics in One Single Column (lg:col-span-7) -->
+        <!-- Right Column: Dynamic Click-to-Expand Research Topics (Synced with Google Sheet) -->
         <div class="flex flex-col gap-3.5 sm:gap-4 lg:col-span-7" id="research-topics-grid">
-          <!-- Research 1 -->
-          <div
-            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/14 dark:bg-[#111111]"
-            role="button"
-            tabindex="0"
-            aria-expanded="false"
-            data-topic="1"
-          >
-            <!-- Header (Always Visible) -->
-            <div class="flex items-start justify-between gap-3 sm:gap-4">
-              <div class="flex min-w-0 items-start gap-3 sm:gap-4">
-                <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-white"
-                >
-                  <i class="fa-solid fa-dna"></i>
-                </div>
-                <div class="min-w-0">
-                  <span
-                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-white/80"
-                  >
-                    Research 1
-                  </span>
-                  <h4
-                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-gray-200"
-                  >
-                    Role of Flagellar proteins in Swarming of <em>P. aeruginosa</em> mutants
-                  </h4>
-                </div>
-              </div>
+          {
+            researchTopics.map((project: any, idx: number) => (
               <div
-                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-white dark:group-hover:text-black"
-                title="Click to expand/collapse"
+                class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/14 dark:bg-[#111111]"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                data-topic={String(idx + 1)}
               >
-                <svg
-                  class="topic-toggle-chevron h-3.5 w-3.5 transition-transform duration-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </div>
-            </div>
-
-            <!-- Collapsible Text Content (Expands on Click) -->
-            <div
-              class="topic-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out"
-            >
-              <div class="overflow-hidden">
-                <div class="mt-3.5 space-y-3 border-t border-gray-100 pt-3.5 dark:border-white/10">
-                  <p class="text-xs leading-relaxed text-gray-600 sm:text-sm dark:text-gray-300">
-                    P. aeruginosa swarming motility is a fascinating example of collective cellular
-                    behavior that allows bacteria to rapidly colonize surfaces. This process relies
-                    on a complex interplay of flagellar-driven motility, quorum sensing, and biofilm
-                    formation. Furthermore, it involves the coordinated action of multiple flagellar
-                    proteins that work together to generate the forces required for coordinated
-                    movement across a surface. By studying the roles of various flagellar proteins
-                    in P. aeruginosa swarming, we can gain valuable insights into the fundamental
-                    mechanisms that govern bacterial motility, communication, and community behavior
-                  </p>
+                <!-- Header (Always Visible) -->
+                <div class="flex items-start justify-between gap-3 sm:gap-4">
+                  <div class="flex min-w-0 items-start gap-3 sm:gap-4">
+                    <div
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-white"
+                    >
+                      <i class={getTopicIcon(project)}></i>
+                    </div>
+                    <div class="min-w-0">
+                      <span
+                        class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-white/80"
+                      >
+                        Topic {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <h4
+                        class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-gray-200"
+                      >
+                        {splitScientificText(project.title).map((part) =>
+                          part.italic ? <em>{part.text}</em> : part.text
+                        )}
+                      </h4>
+                    </div>
+                  </div>
                   <div
-                    class="flex items-center justify-between pt-1 text-[11px] font-bold text-gray-400 dark:text-gray-400"
+                    class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-white dark:group-hover:text-black"
+                    title="Click to expand/collapse"
                   >
-                    <span class="font-mono text-sky-600 dark:text-white"
-                      >Pseudomonas aeruginosa</span
+                    <svg
+                      class="topic-toggle-chevron h-3.5 w-3.5 transition-transform duration-300"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2.5"
                     >
-                    <a
-                      href={url('/research/pseudomonas')}
-                      class="inline-flex items-center gap-1 text-[#001f40] hover:underline dark:text-white"
-                    >
-                      <span>Learn more</span>
-                      <span>&rarr;</span>
-                    </a>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Collapsible Text Content (Expands on Click) -->
+                <div
+                  class="topic-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out"
+                >
+                  <div class="overflow-hidden">
+                    <div class="mt-3.5 space-y-3 border-t border-gray-100 pt-3.5 dark:border-white/10">
+                      <p class="text-xs leading-relaxed text-gray-600 sm:text-sm dark:text-gray-300">
+                        {splitScientificText(project.short_summary || project.full_description).map((part) =>
+                          part.italic ? <em>{part.text}</em> : part.text
+                        )}
+                      </p>
+                      <div
+                        class="flex items-center justify-between pt-1 text-[11px] font-bold text-gray-400 dark:text-gray-400"
+                      >
+                        <span class="font-mono text-sky-600 dark:text-white">
+                          {splitScientificText(getTopicLabel(project)).map((part) =>
+                            part.italic ? <em>{part.text}</em> : part.text
+                          )}
+                        </span>
+                        <a
+                          href={`${url('/research')}#${project.id}`}
+                          class="inline-flex items-center gap-1 text-[#001f40] hover:underline dark:text-white"
+                        >
+                          <span>Learn more</span>
+                          <span>&rarr;</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <!-- Research 2 -->
-          <div
-            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/14 dark:bg-[#111111]"
-            role="button"
-            tabindex="0"
-            aria-expanded="false"
-            data-topic="2"
-          >
-            <!-- Header (Always Visible) -->
-            <div class="flex items-start justify-between gap-3 sm:gap-4">
-              <div class="flex min-w-0 items-start gap-3 sm:gap-4">
-                <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-white"
-                >
-                  <i class="fa-solid fa-cubes-stacked"></i>
-                </div>
-                <div class="min-w-0">
-                  <span
-                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-white/80"
-                  >
-                    Research 2
-                  </span>
-                  <h4
-                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-gray-200"
-                  >
-                    To see the effect of Drugs on cell division of <em>E. coli</em>.
-                  </h4>
-                </div>
-              </div>
-              <div
-                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-white dark:group-hover:text-black"
-                title="Click to expand/collapse"
-              >
-                <svg
-                  class="topic-toggle-chevron h-3.5 w-3.5 transition-transform duration-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </div>
-            </div>
-
-            <!-- Collapsible Text Content (Expands on Click) -->
-            <div
-              class="topic-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out"
-            >
-              <div class="overflow-hidden">
-                <div class="mt-3.5 space-y-3 border-t border-gray-100 pt-3.5 dark:border-white/10">
-                  <p class="text-xs leading-relaxed text-gray-600 sm:text-sm dark:text-gray-300">
-                    The division of bacterial cells, a process critical for reproduction and
-                    survival, is a highly orchestrated event involving a complex molecular
-                    machinery. At the heart of this process lies the FtsZ protein, a bacterial
-                    homologue of tubulin, which polymerizes to form a contractile ring that
-                    constricts the cell and orchestrates the formation of a new cell wall.
-                  </p>
-                  <div
-                    class="flex items-center justify-between pt-1 text-[11px] font-bold text-gray-400 dark:text-gray-400"
-                  >
-                    <span class="font-mono text-sky-600 dark:text-white">Drug Screening</span>
-                    <a
-                      href={url('/research/ecoli')}
-                      class="inline-flex items-center gap-1 text-[#001f40] hover:underline dark:text-white"
-                    >
-                      <span>Learn more</span>
-                      <span>&rarr;</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Research 3 -->
-          <div
-            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/14 dark:bg-[#111111]"
-            role="button"
-            tabindex="0"
-            aria-expanded="false"
-            data-topic="3"
-          >
-            <!-- Header (Always Visible) -->
-            <div class="flex items-start justify-between gap-3 sm:gap-4">
-              <div class="flex min-w-0 items-start gap-3 sm:gap-4">
-                <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-white"
-                >
-                  <i class="fa-solid fa-microscope"></i>
-                </div>
-                <div class="min-w-0">
-                  <span
-                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-white/80"
-                  >
-                    Research 3
-                  </span>
-                  <h4
-                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-gray-200"
-                  >
-                    Cryo-Electron Tomography
-                  </h4>
-                </div>
-              </div>
-              <div
-                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-white dark:group-hover:text-black"
-                title="Click to expand/collapse"
-              >
-                <svg
-                  class="topic-toggle-chevron h-3.5 w-3.5 transition-transform duration-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </div>
-            </div>
-
-            <!-- Collapsible Text Content (Expands on Click) -->
-            <div
-              class="topic-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out"
-            >
-              <div class="overflow-hidden">
-                <div class="mt-3.5 space-y-3 border-t border-gray-100 pt-3.5 dark:border-white/10">
-                  <p class="text-xs leading-relaxed text-gray-600 sm:text-sm dark:text-gray-300">
-                    We use Cryo-Electron Tomography (Cryo-ET) to visualize the nanoscale
-                    architecture of cellular structures. By freezing biological samples at cryogenic
-                    temperatures and imaging them with an electron microscope, we can capture
-                    three-dimensional snapshots of macromolecular complexes in their native cellular
-                    environment. This technique allows us to resolve structures as small as a few
-                    nanometers, providing unprecedented insights into the molecular mechanisms
-                    underlying fundamental cellular processes. Our current work focuses on
-                    understanding how proteins assemble into functional machines and how these
-                    machines are regulated within the complex cellular milieu.
-                  </p>
-                  <div
-                    class="flex items-center justify-between pt-1 text-[11px] font-bold text-gray-400 dark:text-gray-400"
-                  >
-                    <span class="font-mono text-sky-600 dark:text-white"
-                      >Cryo-Electron Tomography</span
-                    >
-                    <a
-                      href={url('/research')}
-                      class="inline-flex items-center gap-1 text-[#001f40] hover:underline dark:text-white"
-                    >
-                      <span>Learn more</span>
-                      <span>&rarr;</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Research 4 -->
-          <div
-            class="research-topic-card group relative flex cursor-pointer flex-col rounded-3xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all duration-300 select-none hover:-translate-y-0.5 hover:shadow-md sm:p-6 dark:border-white/14 dark:bg-[#111111]"
-            role="button"
-            tabindex="0"
-            aria-expanded="false"
-            data-topic="4"
-          >
-            <!-- Header (Always Visible) -->
-            <div class="flex items-start justify-between gap-3 sm:gap-4">
-              <div class="flex min-w-0 items-start gap-3 sm:gap-4">
-                <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-base text-[#001f40] transition-transform group-hover:scale-105 dark:bg-white/10 dark:text-white"
-                >
-                  <i class="fa-solid fa-volcano"></i>
-                </div>
-                <div class="min-w-0">
-                  <span
-                    class="font-mono text-[11px] font-bold tracking-wider text-sky-600 uppercase dark:text-white/80"
-                  >
-                    Research 4
-                  </span>
-                  <h4
-                    class="font-urbanist mt-0.5 text-base leading-snug font-bold text-[#001f40] transition-colors group-hover:text-sky-600 sm:text-lg dark:text-white dark:group-hover:text-gray-200"
-                  >
-                    To observe the mechanism of branching and biofilm formation in <em
-                      >P. aeruginosa</em
-                    >.
-                  </h4>
-                </div>
-              </div>
-              <div
-                class="topic-toggle-btn mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors group-hover:bg-[#001f40] group-hover:text-white dark:bg-white/10 dark:text-gray-300 dark:group-hover:bg-white dark:group-hover:text-black"
-                title="Click to expand/collapse"
-              >
-                <svg
-                  class="topic-toggle-chevron h-3.5 w-3.5 transition-transform duration-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </div>
-            </div>
-
-            <!-- Collapsible Text Content (Expands on Click) -->
-            <div
-              class="topic-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out"
-            >
-              <div class="overflow-hidden">
-                <div class="mt-3.5 space-y-3 border-t border-gray-100 pt-3.5 dark:border-white/10">
-                  <p class="text-xs leading-relaxed text-gray-600 sm:text-sm dark:text-gray-300">
-                    <em>Pseudomonas aeruginosa</em> is a Gram-negative bacterium that is known for its
-                    ability to form biofilms, which are complex communities of microorganisms that are
-                    embedded in a self-produced matrix of extracellular polymeric substances. Biofilms
-                    are of particular interest because they are often resistant to antibiotics and disinfectants,
-                    and they can be difficult to eradicate. In addition, P. aeruginosa is an opportunistic
-                    pathogen that can cause a variety of infections, including pneumonia, urinary tract
-                    infections, and wound infections. Research on P. aeruginosa biofilms has led to the
-                    development of new strategies for preventing and treating biofilm-associated infections.
-                  </p>
-                  <div
-                    class="flex items-center justify-between pt-1 text-[11px] font-bold text-gray-400 dark:text-gray-400"
-                  >
-                    <span class="font-mono text-sky-600 dark:text-white"
-                      ><em>P. aeruginosa</em></span
-                    >
-                    <a
-                      href={url('/research/pseudomonas')}
-                      class="inline-flex items-center gap-1 text-[#001f40] hover:underline dark:text-white"
-                    >
-                      <span>Learn more</span>
-                      <span>&rarr;</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -559,9 +369,11 @@ const localTeamPhoto = getLocalHomepageTeamPhoto();
             ? url(localTeamPhoto)
             : homepage.team_photo
               ? url(homepage.team_photo)
-              : url('/images/home-team-photo.jpg')}
+              : url('/images/home-team-photo.jpeg')}
           alt="The ABCD Lab group photo"
           class="hp-bg-photo"
+          loading="eager"
+          decoding="sync"
           referrerpolicy="no-referrer"
         />
         <div class="hp-bg-overlay"></div>

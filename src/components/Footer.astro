@@ -2,83 +2,64 @@
 import { url } from '../lib/paths.js';
 ---
 
-<footer class="footer style-1 mt-20">
-  <div class="footer-wrapper bg-[#001f40] dark:bg-[#0a0a0a] dark:border-t dark:border-white/10 text-white rounded-t-[36px] pt-16 pb-10">
-    <div class="footer-sec">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          <!-- Col 1: Logo & statement -->
-          <div class="lg:col-span-4 space-y-4">
-            <div class="footer-logo">
-              <a href={url('/')} class="group inline-block">
-                <span class="font-urbanist text-2xl sm:text-3xl font-black tracking-tight text-white transition-colors group-hover:text-synbio-orange">
-                  The ABCD Lab
-                </span>
-                <p class="text-xs text-gray-400 font-medium mt-0.5">NISER, India</p>
-              </a>
-            </div>
-            <p class="text-sm text-gray-300 leading-relaxed">
-              We are part of the National Institute of Science Education and Research (NISER), Bhubaneswar, India.
-            </p>
-          </div>
-
-          <!-- Col 2: Contact -->
-          <div class="lg:col-span-3 space-y-4">
-            <h2 class="font-urbanist text-xl font-bold text-white">Contact</h2>
-            <ul class="space-y-3 text-sm text-gray-300">
-              <li class="flex items-center gap-3">
-                <i class="fa-solid fa-location-dot text-[#f7941d]"></i>
-                <span>NISER Bhubaneswar, Odisha, India</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i class="fa-solid fa-envelope text-[#f7941d]"></i>
-                <a href="mailto:rsrini@niser.ac.in" class="hover:text-white">rsrini@niser.ac.in</a>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Col 3: Quick links -->
-          <div class="lg:col-span-3 space-y-4">
-            <h2 class="font-urbanist text-xl font-bold text-white">Quick links</h2>
-            <ul class="space-y-2 text-sm text-gray-300 font-medium">
-              <li><a href={url('/')} class="hover:text-[#f7941d]">Home</a></li>
-              <li><a href={url('/research')} class="hover:text-[#f7941d]">Research</a></li>
-              <li><a href={url('/publications')} class="hover:text-[#f7941d]">Publications</a></li>
-              <li><a href={url('/team')} class="hover:text-[#f7941d]">Team</a></li>
-              <li><a href={url('/contact')} class="hover:text-[#f7941d]">Contact</a></li>
-            </ul>
-          </div>
-
-          <!-- Col 4: Links -->
-          <div class="lg:col-span-2 space-y-4">
-            <h2 class="font-urbanist text-xl font-bold text-white">Institution</h2>
-            <ul class="space-y-2 text-sm text-gray-300 font-medium">
-              <li>
-                <a href="https://www.niser.ac.in/" target="_blank" rel="noopener noreferrer" class="hover:text-[#f7941d] flex items-center gap-2">
-                  <i class="fa-solid fa-building-columns"></i>
-                  <span>NISER Website</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.niser.ac.in/users/rsrini" target="_blank" rel="noopener noreferrer" class="hover:text-[#f7941d] flex items-center gap-2">
-                  <i class="fa-solid fa-user-tie"></i>
-                  <span>PI Profile</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <hr class="border-white/15 my-10" />
+<footer class="mt-12 border-t border-[#001f40]/10 bg-[#001f40] text-white dark:border-white/10 dark:bg-[#0a0a0a]">
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8">
+    <!-- Top row: Brand & essential links -->
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <a
+          href={url('/')}
+          class="font-urbanist text-lg font-extrabold tracking-tight text-white transition-opacity hover:opacity-80"
+        >
+          The ABCD Lab
+        </a>
+        <span class="footer-sub text-xs text-white/60">NISER Bhubaneswar</span>
       </div>
+
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-white/80" aria-label="Footer navigation">
+        <a href={url('/research')} class="transition-colors hover:text-white">Research</a>
+        <a href={url('/publications')} class="transition-colors hover:text-white">Publications</a>
+        <a href={url('/team')} class="transition-colors hover:text-white">Team</a>
+        <a href={url('/contact')} class="transition-colors hover:text-white">Contact</a>
+        <span class="footer-sep hidden text-white/25 sm:inline" aria-hidden="true">|</span>
+        <a
+          href="https://www.niser.ac.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-white"
+        >
+          NISER
+        </a>
+        <a
+          href="https://www.niser.ac.in/users/rsrini"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-white"
+        >
+          PI Profile
+        </a>
+      </nav>
     </div>
 
-    <!-- Bottom copyright -->
-    <div class="footer-bottom-area">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
-        <p>Copyright &copy; The ABCD Lab, NISER 2026</p>
-        <a href={url('/contact')} class="hover:text-white font-medium">Contact Us</a>
-      </div>
+    <!-- Bottom row: Copyright & direct email -->
+    <div class="mt-4 flex flex-col gap-2 border-t border-white/10 pt-3.5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 The ABCD Lab</p>
+      <a
+        href="mailto:rsrini@niser.ac.in"
+        class="font-mono transition-colors hover:text-white"
+      >
+        rsrini@niser.ac.in
+      </a>
     </div>
   </div>
 </footer>
+
+<style>
+  :global(.dark) .footer-sub {
+    color: rgba(255, 255, 255, 0.58) !important;
+  }
+
+  :global(.dark) .footer-sep {
+    color: rgba(255, 255, 255, 0.25) !important;
+  }
+</style>

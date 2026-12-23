@@ -1,16 +1,17 @@
 [
   {
     "id": "ftsz-drug-screening",
-    "title": "Small-Molecule Drug Screening Targeting Bacterial FtsZ",
-    "short_summary": "Identifying and characterizing novel antimicrobial compounds that disrupt FtsZ polymerization, GTPase activity, and Z-ring assembly during bacterial cell division.",
-    "full_description": "FtsZ, the prokaryotic homologue of eukaryotic tubulin, is an essential cytoskeletal GTPase that initiates bacterial cytokinesis by polymerizing into a dynamic contractile scaffold—the Z-ring—at midcell. Because it is conserved across diverse bacteria yet structurally distinct from tubulin, FtsZ represents a compelling target for next-generation antibiotics capable of bypassing existing resistance mechanisms. Our laboratory employs cell-based phenotypic screening assays (including fission yeast heterologous expression platforms amenable to high-throughput microscopy) alongside in vivo Z-ring localization and biochemical assays to discover small-molecule inhibitors that perturb FtsZ assembly dynamics. We further investigate the structural determinants of inhibitor sensitivity and resistance—such as salt-bridge networks governing access to the inter-domain binding cleft—to guide the evaluation of effective bacterial division inhibitors with minimal eukaryotic cytotoxicity.",
+    "title": "Small-Molecule Drug Screening Targeting Bacterial FtsZ & Cell Division",
+    "short_summary": "Investigating the effects of small-molecule inhibitors on E. coli and bacterial cell division by targeting FtsZ polymerization, GTPase activity, and contractile Z-ring assembly.",
+    "full_description": "Bacterial cell division is an essential, tightly orchestrated process critical for reproduction and survival. At its core lies FtsZ, the prokaryotic homologue of eukaryotic tubulin, which polymerizes into a dynamic contractile scaffold—the Z-ring—at midcell to constrict the cell and coordinate new cell wall synthesis. Because FtsZ is conserved across diverse bacteria yet structurally distinct from tubulin, it is a compelling target for next-generation antimicrobials capable of bypassing existing resistance mechanisms. Our laboratory evaluates the effects of candidate drugs on E. coli cell division and employs cell-based phenotypic screening assays (including fission yeast heterologous expression platforms amenable to high-throughput microscopy) alongside in vivo Z-ring localization and biochemical assays to discover compounds that perturb FtsZ assembly dynamics. We further examine the structural determinants of inhibitor sensitivity and resistance—such as salt-bridge networks governing access to the inter-domain binding cleft—to guide the discovery of division inhibitors with minimal eukaryotic cytotoxicity.",
     "funding_grant": "",
     "lead_members": "",
-    "image_url": "",
+    "image_url": "/images/project%20images/screening.jpg",
     "status": "Active",
     "tags": [
       "FtsZ",
       "Drug Screening",
+      "E. coli",
       "Cell Division",
       "Z-Ring",
       "Antimicrobials"
@@ -19,20 +20,55 @@
   },
   {
     "id": "pseudomonas-mincde-swarming",
-    "title": "Swarming Motility & Spatial Regulation in Pseudomonas MinCDE Mutants",
-    "short_summary": "Investigating how perturbation of the MinCDE cell-division site selection system alters surface swarming behavior, cell morphology, and collective motility in Pseudomonas.",
-    "full_description": "Swarming motility in Pseudomonas is a coordinated, multicellular surface translocation process integrating flagellar propulsion, cell-shape mechanics, biosurfactant secretion, and population-level spatial organization. In rod-shaped bacteria, the MinCDE system spatially restricts Z-ring assembly to midcell through pole-to-pole oscillation of MinC and MinD regulated by MinE, preventing aberrant polar divisions and minicell formation. Perturbing MinCDE homeostasis alters cell length, division symmetry, and polar organization, raising key questions about how intracellular division-site regulators influence collective surface motility and colony patterning. Combining bacterial genetics, quantitative swarming plate assays, and live-cell phase-contrast and fluorescence microscopy, we examine how MinCDE mutants affect cell-length distributions, flagellar activity, tendril branching dynamics, and coordinated colony expansion during swarming in Pseudomonas.",
+    "title": "Swarming Motility in Pseudomonas aeruginosa MinCDE & Flagellar Mutants",
+    "short_summary": "Examining how MinCDE division-site regulators and flagellar proteins coordinate collective swarming motility, cell morphology, and surface colonization in Pseudomonas aeruginosa.",
+    "full_description": "Swarming motility in Pseudomonas aeruginosa is a coordinated, multicellular behavior that enables rapid surface colonization through a complex interplay of flagellar-driven propulsion, quorum sensing, biosurfactant secretion, cell-shape mechanics, and population-level spatial organization. In rod-shaped bacteria, the MinCDE system spatially restricts Z-ring assembly to midcell through pole-to-pole oscillation of MinC and MinD regulated by MinE, preventing aberrant polar divisions and minicell formation. Perturbing either MinCDE homeostasis or flagellar components alters cell length, division symmetry, force generation, and tendril patterning. Combining bacterial genetics, quantitative swarming plate assays, and live-cell phase-contrast and fluorescence microscopy, we investigate how MinCDE and flagellar mutants shape collective surface motility, intercellular communication, and community expansion in Pseudomonas aeruginosa.",
+    "funding_grant": "",
+    "lead_members": "",
+    "image_url": "/images/project%20images/Swarming.png",
+    "status": "Active",
+    "tags": [
+      "Pseudomonas aeruginosa",
+      "MinCDE",
+      "Flagellar Proteins",
+      "Swarming Motility",
+      "Quorum Sensing"
+    ],
+    "order": 2
+  },
+  {
+    "id": "cryo-electron-tomography",
+    "title": "Cryo-Electron Tomography of Cellular Macromolecular Machines",
+    "short_summary": "Visualizing the nanoscale three-dimensional architecture of macromolecular complexes in their native cellular environment using Cryo-Electron Tomography (Cryo-ET).",
+    "full_description": "We use Cryo-Electron Tomography (Cryo-ET) to resolve the nanoscale three-dimensional architecture of cellular structures directly within intact cells. By rapidly freezing biological specimens at cryogenic temperatures and acquiring tilt-series images with an electron microscope, we capture native-state 3D snapshots of macromolecular complexes at nanometer resolution without chemical fixation or staining artifacts. Our work focuses on understanding how cytoskeletal and division-associated proteins assemble into functional molecular machines and how their spatial organization and activity are regulated within the crowded cellular milieu.",
     "funding_grant": "",
     "lead_members": "",
     "image_url": "",
     "status": "Active",
     "tags": [
-      "Pseudomonas",
-      "MinCDE",
-      "Swarming Motility",
-      "Cell Division",
-      "Spatial Regulation"
+      "Cryo-Electron Tomography",
+      "Cryo-ET",
+      "Structural Biology",
+      "Macromolecular Complexes"
     ],
-    "order": 2
+    "order": 3
+  },
+  {
+    "id": "pseudomonas-branching-biofilm",
+    "title": "Branching Dynamics & Biofilm Formation in Pseudomonas aeruginosa",
+    "short_summary": "Investigating the mechanisms governing tendril branching, extracellular matrix assembly, and antibiotic-tolerant biofilm development in Pseudomonas aeruginosa.",
+    "full_description": "Pseudomonas aeruginosa is a Gram-negative opportunistic pathogen renowned for its ability to form structured biofilms—complex multicellular communities embedded within a self-produced matrix of extracellular polymeric substances (EPS). Biofilm-associated cells exhibit elevated tolerance to antibiotics and disinfectants, making chronic infections such as pneumonia, urinary tract infections, and wound infections difficult to eradicate. We investigate the cellular and physical mechanisms driving colony branching and biofilm morphogenesis in P. aeruginosa to reveal principles that can guide new strategies for preventing and treating biofilm-associated infections.",
+    "funding_grant": "",
+    "lead_members": "",
+    "image_url": "",
+    "status": "Active",
+    "tags": [
+      "Pseudomonas aeruginosa",
+      "Biofilm Formation",
+      "Branching",
+      "Extracellular Matrix",
+      "Opportunistic Pathogen"
+    ],
+    "order": 4
   }
 ]
