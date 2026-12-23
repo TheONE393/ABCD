@@ -1,9 +1,19 @@
 ---
+import '@fontsource/lora/400.css';
+import '@fontsource/lora/400-italic.css';
+import '@fontsource/lora/500-italic.css';
 import Layout from '../../layouts/Layout.astro';
 import { url } from '../../lib/paths.js';
 import { fetchResearch } from '../../lib/fetchSheetData.js';
 
-const researchTopics = await fetchResearch();
+const allResearchTopics = await fetchResearch();
+const PAST_STATUS_RE = /\b(past|completed|archived|inactive|former)\b/i;
+const researchTopics = allResearchTopics.filter(
+  (topic: any) => !PAST_STATUS_RE.test(String(topic.status || ''))
+);
+const pastProjects = allResearchTopics.filter(
+  (topic: any) => PAST_STATUS_RE.test(String(topic.status || ''))
+);
 
 const SCIENTIFIC_TERM_RE =
   /(\b(?:Pseudomonas aeruginosa|P\. aeruginosa|Pseudomonas|Escherichia coli|E\. coli|Staphylococcus aureus|S\. aureus|Bacillus|Asgard archaea)\b)/g;
@@ -65,13 +75,14 @@ function getSchematicCaption(kind: 'ftsz' | 'swarming' | 'cryo' | 'biofilm' | 'g
   <!-- 2. DYNAMIC RESEARCH TOPICS (Synced directly with Google Sheets) -->
   <section class="py-8 sm:py-14 bg-white dark:bg-black">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <!-- Subtle Section Meta Row -->
-      <div class="flex items-center justify-between gap-4 border-b border-[#001f40]/15 dark:border-white/15 pb-3.5 mb-10">
-        <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#001f40] dark:text-white">
-          Research Topics
+      <!-- Subtle Editorial Section Rule -->
+      <div class="flex items-center gap-5 mb-10 sm:mb-12">
+        <span class="section-editorial-label text-lg sm:text-xl italic shrink-0">
+          Lines of inquiry
         </span>
-        <span class="topic-count-label font-mono text-xs font-bold uppercase tracking-[0.18em]">
-          {String(researchTopics.length).padStart(2, '0')} Active
+        <span class="h-px flex-1 bg-[#001f40]/15 dark:bg-white/15" aria-hidden="true" />
+        <span class="section-editorial-count text-sm italic shrink-0">
+          {researchTopics.length} {researchTopics.length === 1 ? 'study' : 'studies'}
         </span>
       </div>
 
@@ -135,10 +146,10 @@ function getSchematicCaption(kind: 'ftsz' | 'swarming' | 'cryo' | 'biofilm' | 'g
                           </svg>
                         </div>
 
-                        <!-- Top schematic index -->
+                        <!-- Top schematic figure label -->
                         <div class="relative z-10 flex items-center justify-between">
-                          <span class="font-mono text-xs font-bold tracking-widest text-white uppercase">
-                            Topic {topicNumber}
+                          <span class="fig-label text-sm italic tracking-wide text-white/85">
+                            Fig. {topicNumber}
                           </span>
                           <span class="schematic-dot h-2 w-2 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.85)]" aria-hidden="true" />
                         </div>
@@ -297,33 +308,38 @@ function getSchematicCaption(kind: 'ftsz' | 'swarming' | 'cryo' | 'biofilm' | 'g
 
                   <!-- Content Column -->
                   <div class={`lg:col-span-7 space-y-5 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <!-- Topic Index & Status Editorial Header (No rounded pills) -->
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#001f40]/15 pb-3 dark:border-white/15">
-                      <div class="inline-flex items-baseline gap-2">
-                        <span class="topic-numeral font-mono text-xl sm:text-2xl font-black leading-none tracking-tight">
-                          {topicNumber}
+                    <!-- Editorial Chapter Numeral & Living Status Header -->
+                    <div class="topic-chapter-header flex items-center gap-4 pb-1">
+                      <span class="topic-serif-numeral select-none leading-none" aria-hidden="true">
+                        {topicNumber}
+                      </span>
+                      <span class="topic-chapter-rule h-9 w-px shrink-0" aria-hidden="true" />
+                      <div class="flex flex-col gap-0.5 min-w-0">
+                        <span class="topic-chapter-kicker text-xs tracking-wide leading-tight">
+                          Research topic
                         </span>
-                        <span class="topic-eyebrow font-mono text-[10px] font-bold uppercase tracking-[0.22em]">
-                          Topic
-                        </span>
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm leading-tight">
+                          {project.status && (
+                            <span class="topic-living-status inline-flex items-center gap-2 italic">
+                              <span class="living-pulse-dot" aria-hidden="true">
+                                <span class="living-pulse-ring" />
+                                <span class="living-pulse-core" />
+                              </span>
+                              <span>{project.status}</span>
+                            </span>
+                          )}
+                          {hasGrant && (
+                            <>
+                              {project.status && (
+                                <span class="topic-dot-sep" aria-hidden="true">&middot;</span>
+                              )}
+                              <span class="topic-grant-text text-xs italic">
+                                {project.funding_grant}
+                              </span>
+                            </>
+                          )}
+                        </div>
                       </div>
-                      {project.status && (
-                        <>
-                          <span class="topic-meta-sep font-mono text-xs" aria-hidden="true">/</span>
-                          <span class="topic-status-label inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
-                            <span class="topic-status-square h-1.5 w-1.5 rotate-45 bg-current" aria-hidden="true" />
-                            {project.status}
-                          </span>
-                        </>
-                      )}
-                      {hasGrant && (
-                        <>
-                          <span class="topic-meta-sep font-mono text-xs" aria-hidden="true">/</span>
-                          <span class="topic-grant-label font-mono text-[11px] font-semibold tracking-wide">
-                            Grant: {project.funding_grant}
-                          </span>
-                        </>
-                      )}
                     </div>
 
                     <!-- Topic Title -->
@@ -398,95 +414,229 @@ function getSchematicCaption(kind: 'ftsz' | 'swarming' | 'cryo' | 'biofilm' | 'g
           </p>
         </div>
       )}
-    </div>
-  </section>
 
-  <!-- 3. COLLABORATION CTA (Matching Contact page Navy Card Aesthetic) -->
-  <section class="py-10 sm:py-16 bg-white dark:bg-black">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="card-flip-3d rounded-[28px] sm:rounded-[32px] border border-white/10 bg-[#001f40] dark:bg-[#111111] dark:border-white/14 p-8 sm:p-12 lg:p-14 text-center text-white shadow-xl space-y-5">
-        <h2 class="font-urbanist text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-          Interested in collaborating with The ABCD Lab?
-        </h2>
-        <p class="mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-blue-100/90 dark:text-neutral-300">
-          We welcome inquiries from researchers, students, and academic collaborators interested in bacterial cytoskeleton, cell division inhibitors, and collective motility at NISER Bhubaneswar.
-        </p>
-        <div class="pt-2">
-          <a
-            href={url('/contact')}
-            class="theme-btn theme-btn-white inline-flex items-center gap-2 text-sm"
-          >
-            <span>Get in Touch</span>
+      <!-- 3. PAST PROJECTS (Collapsed by default, dynamically synced via status column in Google Sheets) -->
+      <div class="mt-16 sm:mt-20">
+        <details class="past-projects-details group/past">
+          <summary class="past-projects-summary flex cursor-pointer list-none items-center gap-5 select-none py-2">
+            <span class="section-editorial-label text-lg sm:text-xl italic shrink-0">
+              Past projects
+            </span>
+            <span class="h-px flex-1 bg-[#001f40]/15 dark:bg-white/15" aria-hidden="true" />
+            <span class="section-editorial-count text-sm italic shrink-0">
+              {pastProjects.length > 0
+                ? `${pastProjects.length} ${pastProjects.length === 1 ? 'project' : 'projects'}`
+                : 'To be updated'}
+            </span>
             <svg
-              class="h-4 w-4"
+              class="past-chevron h-4 w-4 shrink-0 text-[#001f40]/65 dark:text-white/70 transition-transform duration-300"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.5"
+              stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
+              <path d="M6 9l6 6 6-6" />
             </svg>
-          </a>
-        </div>
+          </summary>
+
+          <div class="mt-6">
+            {pastProjects.length > 0 ? (
+              <ul class="divide-y divide-[#001f40]/12 dark:divide-white/12 rounded-[24px] border border-[#001f40]/10 bg-[#c8dff5]/60 px-6 sm:px-8 dark:border-white/14 dark:bg-[#111111] list-none m-0">
+                {pastProjects.map((project: any) => (
+                  <li class="py-6 space-y-2">
+                    <h3 class="font-urbanist text-lg sm:text-xl font-bold text-[#001f40] dark:text-white">
+                      {splitScientificText(project.title).map((part) =>
+                        part.italic ? <em>{part.text}</em> : part.text
+                      )}
+                    </h3>
+                    {project.short_summary && (
+                      <p class="text-sm leading-relaxed text-[#001f40]/80 dark:text-neutral-300">
+                        {splitScientificText(project.short_summary).map((part) =>
+                          part.italic ? <em>{part.text}</em> : part.text
+                        )}
+                      </p>
+                    )}
+                    {(project.lead_members || project.funding_grant) && (
+                      <p class="past-meta-line text-xs italic">
+                        {[project.lead_members, project.funding_grant].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="rounded-[24px] border border-[#001f40]/10 bg-[#c8dff5]/45 px-6 py-8 sm:px-8 text-center dark:border-white/14 dark:bg-[#111111]">
+                <p class="past-empty-text text-sm sm:text-base italic">
+                  To be updated.
+                </p>
+              </div>
+            )}
+          </div>
+        </details>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  /* Consistent Theme Palette: Deep Navy (#001f40), Light Blue (#c8dff5), White (#ffffff) in dark mode */
-  .topic-count-label {
-    color: rgba(0, 31, 64, 0.72);
-  }
-
-  :global(.dark) .topic-count-label {
-    color: #ffffff !important;
-  }
-
-  .topic-numeral {
+  /* Editorial Serif Chapter Styling (Warm, organic, non-robotic) */
+  .section-editorial-label {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 500;
     color: #001f40;
   }
 
-  :global(.dark) .topic-numeral {
+  :global(.dark) .section-editorial-label {
     color: #ffffff !important;
   }
 
-  .topic-eyebrow,
-  .topic-meta-heading {
-    color: rgba(0, 31, 64, 0.65);
+  .section-editorial-count {
+    font-family: 'Lora', Georgia, serif;
+    color: rgba(0, 31, 64, 0.62);
   }
 
-  :global(.dark) .topic-eyebrow,
-  :global(.dark) .topic-meta-heading {
-    color: rgba(255, 255, 255, 0.8) !important;
+  :global(.dark) .section-editorial-count {
+    color: rgba(255, 255, 255, 0.65) !important;
   }
 
-  .topic-meta-sep {
-    color: rgba(0, 31, 64, 0.28);
+  .fig-label {
+    font-family: 'Lora', Georgia, serif;
   }
 
-  :global(.dark) .topic-meta-sep {
+  .topic-serif-numeral {
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 4vw, 3.15rem);
+    letter-spacing: -0.03em;
+    color: rgba(0, 31, 64, 0.85);
+    line-height: 0.9;
+  }
+
+  :global(.dark) .topic-serif-numeral {
+    color: rgba(255, 255, 255, 0.92) !important;
+  }
+
+  .topic-chapter-rule {
+    background-color: rgba(0, 31, 64, 0.22);
+  }
+
+  :global(.dark) .topic-chapter-rule {
+    background-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .topic-chapter-kicker {
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 500;
+    color: rgba(0, 31, 64, 0.58);
+  }
+
+  :global(.dark) .topic-chapter-kicker {
+    color: rgba(255, 255, 255, 0.58) !important;
+  }
+
+  .topic-living-status {
+    font-family: 'Lora', Georgia, serif;
+    color: #001f40;
+  }
+
+  :global(.dark) .topic-living-status > span:last-child {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .topic-dot-sep {
+    color: rgba(0, 31, 64, 0.35);
+  }
+
+  :global(.dark) .topic-dot-sep {
     color: rgba(255, 255, 255, 0.35) !important;
   }
 
-  .topic-status-label {
-    color: #001f40;
+  .topic-grant-text {
+    font-family: 'Lora', Georgia, serif;
+    color: rgba(0, 31, 64, 0.78);
   }
 
-  :global(.dark) .topic-status-label {
-    color: #ffffff !important;
+  :global(.dark) .topic-grant-text {
+    color: rgba(255, 255, 255, 0.76) !important;
   }
 
-  .topic-grant-label {
-    color: rgba(0, 31, 64, 0.85);
+  /* Calm organic breathing pulse dot */
+  .living-pulse-dot {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
   }
 
-  :global(.dark) .topic-grant-label {
-    color: #e5e7eb !important;
+  .living-pulse-core {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: #001f40;
+  }
+
+  :global(.dark) .living-pulse-core {
+    background-color: #ffffff;
+  }
+
+  .living-pulse-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1.25px solid #001f40;
+    opacity: 0.45;
+    animation: organicBreath 3s ease-in-out infinite;
+  }
+
+  :global(.dark) .living-pulse-ring {
+    border-color: #ffffff;
+    opacity: 0.5;
+  }
+
+  @keyframes organicBreath {
+    0%, 100% {
+      transform: scale(0.7);
+      opacity: 0.55;
+    }
+    50% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .living-pulse-ring {
+      animation: none;
+      transform: scale(1);
+      opacity: 0.35;
+    }
+  }
+
+  /* Past projects collapsible section */
+  .past-projects-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .past-projects-details[open] .past-chevron {
+    transform: rotate(180deg);
+  }
+
+  .past-empty-text,
+  .past-meta-line {
+    font-family: 'Lora', Georgia, serif;
+    color: rgba(0, 31, 64, 0.7);
+  }
+
+  :global(.dark) .past-empty-text,
+  :global(.dark) .past-meta-line {
+    color: rgba(255, 255, 255, 0.72) !important;
   }
 
   /* Keep schematic dark card dot white even with global dark .bg-white override */
